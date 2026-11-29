@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ko" data-lesson="sci-11-resistor-connection">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>저항의 연결 (직렬·병렬) · 과학</title>
+<script src="track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FFFFFF;--ink:#1B2340;--muted:#6B7390;--line:#E3E7EF;--soft:#F4F6FA;--accent:#0F9B83;--mark:#FFE45C;--ok:#0F9B83;--okbg:#E2F5F0;--no:#C8424B;--nobg:#FCE8E6;
+  --sea:#DCEBF5;--land:#F2EBDD;--landline:#D3C4A2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#4DD3B8;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E;--no:#FF8A80;--nobg:#3A1F1E;--sea:#16283A;--land:#353C4A;--landline:#545D72}}
+:root[data-theme="dark"]{--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#4DD3B8;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E;--no:#FF8A80;--nobg:#3A1F1E;--sea:#16283A;--land:#353C4A;--landline:#545D72}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:1.8;padding:0 16px}
+.wrap{max-width:720px;margin:0 auto;padding:28px 0 64px}
+html.embed body{background:transparent;padding:0}
+html.embed .wrap{padding:8px 0 24px}
+html.embed .back{display:none}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.35}
+h1{font-size:30px}
+h2{font-size:24px;margin:44px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+h3{font-size:20px;margin:30px 0 8px}
+h3 .pg{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--muted);margin-left:6px}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.2em}
+li{margin:5px 0}
+b{font-weight:700}
+mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;padding:0 1px}
+.flow{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.flow li{margin:0;display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline}
+.flow .y{font-family:"Jua",sans-serif;color:var(--accent);font-size:17px}
+.ex{background:var(--soft);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:16px}
+.ex .q{font-weight:700;display:block;margin-bottom:2px}
+.quote{border-left:3px solid var(--line);padding:2px 0 2px 14px;color:var(--muted);font-size:15.5px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{white-space:nowrap;font-weight:700}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;color:var(--accent);font-weight:700}
+.mapbox{margin:14px 0}
+.mapscroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.mm{display:block;width:100%;min-width:600px;height:auto;background:var(--sea)}
+.mm .land{fill:var(--land);stroke:var(--landline);stroke-width:calc(var(--u)*0.7)}
+.mm .rg{stroke:#fff;stroke-width:calc(var(--u)*1.5);opacity:.9}
+.mm .faint .rg{opacity:.3}
+.mm .rname{font-family:"Jua",sans-serif;font-size:calc(var(--u)*15px);fill:#1B2340;paint-order:stroke;stroke:rgba(255,255,255,.7);stroke-width:calc(var(--u)*3);stroke-linejoin:round}
+.mm .place{font-size:calc(var(--u)*12px);font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:calc(var(--u)*3.5);stroke-linejoin:round;font-family:"Noto Sans KR",sans-serif}
+.mm .geo{font-size:calc(var(--u)*12px);fill:#5B8DB0;font-style:italic;font-family:"Noto Sans KR",sans-serif}
+.mm .dot{fill:#7A1F1F;stroke:#fff;stroke-width:calc(var(--u)*1.5)}
+.mm .camp{fill:none;stroke:#B3261E;stroke-width:calc(var(--u)*2.2);stroke-dasharray:calc(var(--u)*6) calc(var(--u)*4);stroke-linecap:round}
+.mm .landrt{fill:none;stroke:#7A4B12;stroke-width:calc(var(--u)*3);stroke-linecap:round}
+.mm .seart{fill:none;stroke:#1D4E89;stroke-width:calc(var(--u)*3);stroke-linecap:round;stroke-dasharray:calc(var(--u)*9) calc(var(--u)*5)}
+.cap{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.keys{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.keys li{margin:0;padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(96px,30%) 1fr;gap:12px}
+.keys b{color:var(--accent)}
+@media (max-width:520px){.keys li{grid-template-columns:1fr;gap:2px}}
+.essay{margin:18px 0}
+.essay .q{font-weight:700}
+.essay .a{background:var(--okbg);border-radius:12px;padding:12px 16px;margin-top:6px;font-size:16px}
+.quiz{background:var(--soft);border-radius:16px;padding:18px}
+.quiz .qt{font-family:"Jua",sans-serif;font-size:21px;line-height:1.45}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button,.qbtn{font:inherit;font-size:16px;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 14px;cursor:pointer}
+.opts button.right{border-color:var(--ok);background:var(--okbg)}
+.opts button.wrong{border-color:var(--no);background:var(--nobg)}
+.why{font-size:15.5px;margin-top:10px;color:var(--ink)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.qnum{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qbtn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);text-align:center;font-weight:700}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+.muted{color:var(--muted);font-weight:400}
+.story{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+@media (max-width:620px){.story{grid-template-columns:1fr 1fr}.story div:last-child{grid-column:1/-1}}
+.story div{background:var(--soft);border-radius:14px;padding:12px;display:grid;gap:2px;justify-items:center;text-align:center}
+.story .ic{font-size:34px;line-height:1.1}
+.story b{font-family:"Jua",sans-serif;font-weight:400;font-size:19px;color:var(--accent)}
+.story span:last-child{font-size:13.5px;line-height:1.45;color:var(--muted)}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;background:var(--soft)}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+.pic.side{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:18px;align-items:start;margin:14px 0}
+.pic.side ul{margin-top:0}
+@media (max-width:560px){.pic.side{grid-template-columns:1fr;gap:10px}.pic.side figure{max-width:220px;margin:0 auto;text-align:center}}
+figure.wide{margin:14px 0}
+.lead{font-family:"Jua",sans-serif;font-size:19px;margin:22px 0 8px}
+.lead .muted{font-family:"Noto Sans KR",sans-serif;font-size:14px}
+.word{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px}
+.easy{border-left:4px solid var(--mark);padding:4px 0 4px 14px;font-size:16px;margin:14px 0}
+.cards3,.cards2{display:grid;gap:10px;margin:12px 0}
+.cards3{grid-template-columns:repeat(3,1fr)} .cards2{grid-template-columns:1fr 1fr}
+@media (max-width:620px){.cards3,.cards2{grid-template-columns:1fr}}
+.cards3 div,.cards2 div{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.cards3 .ic,.cards2 .ic{font-size:30px;line-height:1.2}
+.cards3 b,.cards2 b{font-size:16.5px}
+.cards3 span:last-child,.cards2 span:last-child{font-size:15px;line-height:1.6}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px;margin:6px 0 10px}
+.waffle i{aspect-ratio:1;border-radius:3px;display:block}
+.wlegend{display:grid;gap:4px;font-size:15px}
+.wlegend span{display:flex;gap:8px;align-items:baseline}
+.wlegend i{flex:none;width:14px;height:14px;border-radius:3px;display:inline-block;transform:translateY(2px)}
+.road{display:flex;align-items:center;gap:0;margin:14px 0 4px;overflow-x:auto}
+.road .st{flex:none;font-size:30px;text-align:center;line-height:1.1;display:grid}
+.road .st small{font-size:12px;color:var(--muted)}
+.road .km{flex:1 1 40px;min-width:46px;text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);border-bottom:3px dashed var(--landline);margin:0 4px 16px;padding-bottom:2px}
+.swap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:14px;margin:14px 0}
+.swap .end{display:grid;justify-items:center;font-size:30px;line-height:1.2;text-align:center}
+.swap .end b{font-size:13px}
+.swap .arrows{display:grid;gap:8px;font-size:15px;font-weight:700}
+.swap .go{background:var(--bg);border-radius:10px;padding:6px 10px;text-align:center}
+.swap .back{background:var(--bg);border-radius:10px;padding:6px 10px;text-align:center;color:var(--accent)}
+.swap span{font-size:18px}
+@media (max-width:480px){.swap{grid-template-columns:1fr}.swap .end{grid-auto-flow:column;justify-content:center;gap:6px;font-size:22px}}
+.credit{font-size:12px;color:var(--muted);margin-top:40px;line-height:1.6}
+
+.mm .ally{opacity:.85}
+.mm .front{fill:none;stroke:#14532D;stroke-width:calc(var(--u)*3);stroke-linecap:round}
+.mm .jp{fill:none;stroke:#E8590C;stroke-width:calc(var(--u)*2.4);stroke-linecap:round}
+.mm .ru{fill:none;stroke:#6D28D9;stroke-width:calc(var(--u)*2.4);stroke-linecap:round;stroke-dasharray:calc(var(--u)*6) calc(var(--u)*4)}
+.mm .boom{font-size:calc(var(--u)*16px)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:6px 0 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.legend i.ln{height:4px;border-radius:2px}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bars .row{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;font-size:15px}
+.bars .bar{height:26px;border-radius:7px;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../">← 기말고사 공부방</a>
+  <h1>저항의 연결 (직렬·병렬)</h1>
+  <p class="sub">과학 · Ⅶ. 전기와 자기 · 1. 전기 · print 11 (1~8쪽)</p>
+  <figure class="wide"><video controls playsinline preload="metadata" poster="video/sci-11.jpg" src="video/sci-11.mp4" style="display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000"></video><figcaption>🎬 먼저 영상으로 보기 (10분) → 다 보고 아래 퀴즈 풀기</figcaption></figure>
+  <h2>1. 한눈에 보기</h2>
+  <div class="story">
+    <div><span class="ic">💡</span><b>저항체</b><span>전기를 빛·열로 바꾸는 것 · 전구 = 저항</span></div>
+    <div><span class="ic">➖</span><b>직렬</b><span>길이 한 줄 · 전류 같음 · 전압 나눔</span></div>
+    <div><span class="ic">🔀</span><b>병렬</b><span>길이 갈라짐 · 전압 같음 · 전류 나눔</span></div>
+    <div><span class="ic">📏</span><b>전체 저항</b><span>직렬 = 길어짐 ↑ · 병렬 = 굵어짐 ↓</span></div>
+    <div><span class="ic">🔦</span><b>전구 밝기</b><span>직렬 어두워짐 · 병렬 그대로</span></div>
+  </div>
+
+  <h2>2. 프린트 내용</h2>
+
+  <h3>① 저항과 저항체<span class="pg">1쪽</span></h3>
+  <ul>
+    <li>지난 시간에 배운 <b>저항</b> = 전류의 흐름을 <b>방해하는 정도</b></li>
+    <li><mark><b>저항체</b></mark> = 전류를 방해하여 전기 에너지를 <b>빛, 열</b> 등으로 바꾸는 물체 (예: 전구)</li>
+    <li><b>전구와 같은 저항체를 간단히 ‘저항’이라고 부르기도 한다.</b></li>
+    <li>저항체의 저항은 전선의 저항보다 훨씬 세다 → 문제를 풀 때는 <mark><b>전선의 저항은 0 Ω이라고 가정</b></mark>한다.<br>(시험 문제에는 ‘단, 전선에 의한 저항은 무시한다.’ 같은 조건이 나오니 걱정하지 말기)</li>
+  </ul>
+  <p class="easy">쉽게 말하면: <b>오늘은 전구 = 저항</b>, 전선은 저항이 없다(0 Ω)고 치고 푼다.</p>
+
+  <h3>② 직렬연결과 병렬연결<span class="pg">1쪽</span></h3>
+  <div class="cards2">
+    <div><span class="ic">➖</span><b>직렬연결</b><span>전류가 흐르는 <b>하나의 경로</b>에 두 개 이상의 저항을 <b>일렬로</b> 연결하는 방법</span></div>
+    <div><span class="ic">🔀</span><b>병렬연결</b><span>전류가 흐르는 경로가 <b>둘 이상</b>으로 갈라지고, 각 경로에 저항을 연결하는 방법</span></div>
+  </div>
+  <p class="easy">쉽게 말하면: <b>직렬 = 한 줄</b>, <b>병렬 = 갈래</b>.</p>
+
+  <h3>③ 직렬연결<span class="pg">2~3쪽</span></h3>
+  <p class="lead">01. 전류는 같고, 전압을 나누어 갖는다</p>
+  <ul>
+    <li>각 저항에 흐르는 전류의 세기가 <b>모두 같고</b>, 이는 전체 전류와도 같다.</li>
+    <li>전체 전압은 각 저항에 <b>나누어 걸린다</b>. 각 저항에 걸린 전압을 모두 더하면 전체 전압과 같다.</li>
+  </ul>
+  <p class="ex"><b style="font-size:20px">I = I₁ = I₂ &nbsp;·&nbsp; V = V₁ + V₂</b></p>
+  <ul>
+    <li>왜 전류가 같을까? (참고) 수로에 흐르는 물의 양은 물레방아를 지나도 변하지 않는다. 전류도 저항을 지나도 변하지 않는다 → 직렬은 <b>회로 어디서나 전류의 세기가 일정</b>하다.</li>
+    <li>병렬에서 전류가 나뉘는 것도 같은 원리: 여러 갈래로 나뉜 전류를 모두 더하면 전체 전류와 같다. (그림: I₁ = I₂ / I₁ = I₂ + I₃ = I₄)</li>
+  </ul>
+  <p class="lead">02. 직렬연결하면 저항이 길어지는 것과 같다</p>
+  <ul>
+    <li>길이 l 인 저항 R 두 개를 직렬로 → 길이 2l, 저항 <b>2R</b> 하나와 같다.</li>
+    <li>즉, <mark><b>저항을 직렬연결할수록 전체 저항이 커진다.</b></mark></li>
+    <li>(전압이 일정하면) 전체 저항이 커지고, 그에 따라 <b>전체 전류는 작아진다</b>. (참고: 전류의 세기 = 전압 ÷ 저항)</li>
+    <li><b>전구를 직렬연결할수록 전구 1개의 밝기는 어두워진다.</b> (전체 전류는 약해지고 + 저항 하나에 걸리는 전압도 작아지니까) — 1개 → 2개 직렬 → 3개 직렬로 갈수록 어두워짐</li>
+  </ul>
+  <p class="lead">03 · 04. 끊어지면? 전압은 어떻게 나눌까?</p>
+  <ul>
+    <li>저항 1개의 연결이 끊어지면 <mark><b>모든 저항에 전류가 흐르지 않는다.</b></mark></li>
+    <li>모든 저항에 같은 세기의 전류가 흐르므로, 저항이 클수록 전압이 강해야 한다. 즉, <mark><b>저항이 큰 쪽이 전압을 더 많이 가져간다.</b></mark></li>
+  </ul>
+  <p class="easy">쉽게 말하면: 직렬은 <b>전류는 그대로, 전압은 나눠 갖기</b>. 많이 이으면 길어져서 저항 ↑, 전구는 어두워지고, 하나 끊기면 다 꺼진다.</p>
+
+  <h3>④ 병렬연결<span class="pg">3~4쪽</span></h3>
+  <p class="lead">01. 전압은 같고, 전류를 나누어 갖는다</p>
+  <ul>
+    <li>각 저항에 걸리는 전압이 <b>모두 같고</b>, 이는 전체 전압과도 같다.</li>
+    <li>전체 전류가 여러 갈래로 <b>나뉘어</b> 흐른다. 각 저항에 흐르는 전류의 합이 전체 전류와 같다.</li>
+  </ul>
+  <p class="ex"><b style="font-size:20px">I = I₁ + I₂ &nbsp;·&nbsp; V = V₁ = V₂</b></p>
+  <ul>
+    <li>왜 전압이 같을까? (참고) 전압은 두 지점 사이의 ‘높이 차’. 전선을 지날 땐 높이가 그대로, 전구를 지날 때 낮아진다. 병렬은 모든 갈래가 같은 곳에서 갈라졌다가 같은 곳에서 다시 만나므로 출발·도착 높이가 같다 → 각 전구의 전압은 모두 같고, 전지의 전압과도 같다.</li>
+  </ul>
+  <p class="lead">02. 병렬연결하면 저항이 굵어지는 것과 같다</p>
+  <ul>
+    <li>단면적 S 인 저항 R 두 개를 병렬로 → 단면적 <b>2S</b> 인 저항 하나와 같다.</li>
+    <li>즉, <mark><b>저항을 병렬연결할수록 전체 저항이 작아진다.</b></mark></li>
+    <li>(전압이 일정하면) 전체 저항이 작아지고, 그에 따라 <b>전체 전류는 커진다</b>.</li>
+    <li><b>전구를 병렬연결해도 전구 1개의 밝기는 일정하다.</b> (저항에 걸리는 전압은 일정 + 전체 전류가 커지지만 그만큼 나눠 가져서 저항에 흐르는 전류는 일정) — 1개 · 2개 병렬 · 3개 병렬 모두 같은 밝기</li>
+  </ul>
+  <p class="lead">03 · 04. 끊어지면? 전류는 어떻게 나눌까?</p>
+  <ul>
+    <li>저항 1개의 연결이 끊어져도 <mark><b>나머지 저항에는 전류가 흐른다.</b></mark></li>
+    <li>모든 저항에 같은 전압이 걸리므로, 저항이 클수록 전류는 약해야 한다. 즉, <mark><b>저항이 작은 쪽이 전류를 더 많이 가져간다.</b></mark></li>
+  </ul>
+  <p class="easy">쉽게 말하면: 병렬은 <b>전압은 그대로, 전류는 나눠 갖기</b>. 많이 이으면 굵어져서 저항 ↓, 전구 밝기는 그대로, 하나 끊겨도 나머지는 켜진다. (멀티탭이 병렬!)</p>
+
+  <h3>⑤ 직렬연결과 병렬연결 비교<span class="pg">5쪽</span></h3>
+  <table>
+    <tr><th>구분</th><th>직렬연결</th><th>병렬연결</th></tr>
+    <tr><td><b>연결 방법</b></td><td>하나의 경로에 두 개 이상의 저항을 일렬로</td><td>경로가 둘 이상으로 갈라지고 각 경로에 저항을</td></tr>
+    <tr><td><b>핵심</b></td><td><b>전류는 같고, 전압을 나누어 갖는다</b></td><td><b>전압은 같고, 전류를 나누어 갖는다</b></td></tr>
+    <tr><td><b>전류</b></td><td>각 저항의 전류가 모두 같고, 전체 전류와도 같다<br><b>I = I₁ = I₂</b></td><td>전체 전류가 여러 갈래로 나뉜다. 각 저항의 전류의 합 = 전체 전류<br><b>I = I₁ + I₂</b></td></tr>
+    <tr><td><b>전압</b></td><td>전체 전압이 각 저항에 나누어 걸린다. 다 더하면 전체 전압<br><b>V = V₁ + V₂</b></td><td>각 저항에 걸리는 전압이 모두 같고, 전체 전압과도 같다<br><b>V = V₁ = V₂</b></td></tr>
+    <tr><td><b>전체 저항</b></td><td>저항이 <b>길어지는</b> 것과 같다 → 연결할수록 <b>커진다</b></td><td>저항이 <b>굵어지는</b> 것과 같다 → 연결할수록 <b>작아진다</b></td></tr>
+    <tr><td><b>전체 전류</b><br><span class="muted">(전체 전압 일정)</span></td><td>연결할수록 <b>작아진다</b></td><td>연결할수록 <b>커진다</b></td></tr>
+    <tr><td><b>저항 1개에 흐르는 전류</b></td><td>연결할수록 <b>작아진다</b> (전체 전류와 같으므로)</td><td>연결해도 <b>일정</b> (저항 1개의 전압이 그대로이므로)</td></tr>
+    <tr><td><b>저항 1개에 걸리는 전압</b></td><td>연결할수록 <b>작아진다</b> (전체 전압을 더 많은 저항이 나눠 가지므로)</td><td>연결해도 <b>일정</b> (항상 전체 전압과 같으므로)</td></tr>
+    <tr><td><b>전구 1개의 밝기</b></td><td>연결할수록 <b>어두워진다</b></td><td>연결해도 <b>일정</b></td></tr>
+    <tr><td><b>저항 1개가 끊어지면</b></td><td><b>모든 저항</b>에 전류가 흐르지 않는다</td><td><b>나머지 저항</b>에는 전류가 흐른다</td></tr>
+    <tr><td><b>나누어 갖는 방법</b></td><td>저항이 <b>큰</b> 쪽이 <b>전압</b>을 더 많이</td><td>저항이 <b>작은</b> 쪽이 <b>전류</b>를 더 많이</td></tr>
+  </table>
+  <p class="cap">※ 전선에 의한 저항은 무시한다(0 Ω으로 가정).</p>
+  <p class="easy">쉽게 말하면: 한 줄로 외우기 — <b>직렬은 전류가 같고, 병렬은 전압이 같다!</b></p>
+
+  <h3>⑥ 문제 풀이<span class="pg">6~8쪽</span></h3>
+  <p class="lead">01. O / X 판단 <span class="muted">6쪽</span></p>
+  <table>
+    <tr><th>문장</th><th>답</th></tr>
+    <tr><td>저항을 병렬연결하면 각 저항에 흐르는 전류의 세기는 작아진다.</td><td class="n">X</td></tr>
+    <tr><td>저항을 직렬연결하면 각 저항에 흐르는 전류의 세기는 작아진다.</td><td class="n">O</td></tr>
+    <tr><td>저항을 병렬연결하면 전체 전류의 세기는 강해진다.</td><td class="n">O</td></tr>
+    <tr><td>같은 전구 2개를 직렬연결하면 전류가 먼저 지나가는 전구가 나중에 지나가는 전구보다 밝다.</td><td class="n">X</td></tr>
+    <tr><td>저항을 병렬로 많이 연결할수록 전체 저항이 작아진다.</td><td class="n">O</td></tr>
+    <tr><td>병렬연결한 회로에서 저항 1개의 연결이 끊어지면 나머지 저항에 흐르는 전류의 세기가 커진다.</td><td class="n">X</td></tr>
+    <tr><td>전구 15개를 병렬연결하면, 각 전구의 밝기는 전구를 1개만 연결했을 때와 같다.</td><td class="n">O</td></tr>
+    <tr><td>멀티탭에 꽂은 전기 기구들은 병렬연결되어 있으므로, 각 전기 기구에 흐르는 전류의 세기는 모두 같다.</td><td class="n">X</td></tr>
+  </table>
+  <p class="lead">02 · 03. 6 Ω 전구, 전원 6 V로 확인 <span class="muted">6쪽</span></p>
+  <table>
+    <tr><th>회로</th><th>전구에 걸린 전압</th><th>전구에 흐르는 전류</th><th>회로 전체 저항</th></tr>
+    <tr><td><b>전구 1개</b></td><td class="n">6 V</td><td class="n">1 A</td><td class="n">6 Ω</td></tr>
+    <tr><td><b>전구 2개 직렬</b></td><td class="n">3 V</td><td class="n">0.5 A</td><td class="n">12 Ω</td></tr>
+    <tr><td><b>전구 2개 병렬</b></td><td class="n">6 V</td><td class="n">1 A (전체 2 A)</td><td class="n">3 Ω</td></tr>
+  </table>
+  <p class="lead">빈칸 채우기 <span class="muted">7~8쪽</span></p>
+  <table>
+    <tr><th>문제</th><th>풀이</th><th>답</th></tr>
+    <tr><td>같은 전구 가·나 <b>병렬</b>, 나의 갈래 스위치 S를 열면?</td><td>나는 꺼짐 · 가는 전압 그대로 · 갈래 하나가 없어져 전체 전류 ↓</td><td class="n">나 X · 가 그대로 · 전류계 작아짐</td></tr>
+    <tr><td>같은 전구 가·나 <b>직렬</b>에서 나를 빼고 가만 연결하면?</td><td>저항 하나가 빠짐 → 전체 저항 ↓ → 전체 전류 ↑</td><td class="n">저항 작아짐 · 전류 세짐 · 가 밝아짐</td></tr>
+    <tr><td>12 V 전원, R₁(4 Ω)과 R₂ <b>직렬</b>, 전류 2 A</td><td>전체 12 ÷ 2 = 6 Ω → R₂ = 6 − 4</td><td class="n">전체 6 Ω · R₂ 2 Ω</td></tr>
+    <tr><td>R₁(2 Ω)과 R₂(3 Ω) <b>병렬</b>, R₁의 갈래에 3 A</td><td>R₁ 전압 3 × 2 = 6 V → 병렬이라 전원도 6 V → R₂ 전류 6 ÷ 3</td><td class="n">R₁ 6 V · 전원 6 V · R₂ 2 A</td></tr>
+    <tr><td>6 V 전원, 같은 저항 R 두 개 <b>병렬</b>, 전류 3 A</td><td>전체 6 ÷ 3 = 2 Ω · 하나에 3 ÷ 2 = 1.5 A · R = 6 ÷ 1.5</td><td class="n">전체 2 Ω · 1.5 A · R 4 Ω</td></tr>
+  </table>
+  <p class="lead">같은 전구로 세 회로 밝기 비교 <span class="muted">8쪽</span></p>
+  <ul>
+    <li>(가) 전구 1개 → 1 A · (나) 전구 2개 직렬 → 하나에 0.5 A · (다) 전구 2개 병렬 → 하나에 1 A</li>
+    <li>밝기: <mark><b>가 = 다 &gt; 나</b></mark></li>
+  </ul>
+  <p class="easy">쉽게 말하면: 계산은 늘 <b>옴의 법칙(V = I × R)</b> + <b>직렬은 저항 더하기, 병렬은 전압이 같다</b> 두 가지로 푼다.</p>
+
+  <h2>3. 꼭 외울 것</h2>
+  <ul class="keys">
+    <li><b>저항체</b><span>전기 에너지를 빛·열로 바꾸는 것 · 전구 = 저항 · 전선 저항은 0 Ω으로</span></li>
+    <li><b>직렬</b><span>한 줄 · 전류 같음(I = I₁ = I₂) · 전압 나눔(V = V₁ + V₂)</span></li>
+    <li><b>병렬</b><span>갈래 · 전압 같음(V = V₁ = V₂) · 전류 나눔(I = I₁ + I₂)</span></li>
+    <li><b>직렬로 많이</b><span>길어짐 → 전체 저항 ↑ · 전체 전류 ↓ · 전구 어두워짐</span></li>
+    <li><b>병렬로 많이</b><span>굵어짐 → 전체 저항 ↓ · 전체 전류 ↑ · 전구 밝기 그대로</span></li>
+    <li><b>하나 끊기면</b><span>직렬 모두 꺼짐 · 병렬 나머지 켜짐</span></li>
+    <li><b>더 많이 가져가는 쪽</b><span>직렬 큰 저항이 전압을 · 병렬 작은 저항이 전류를</span></li>
+    <li><b>세 회로 밝기</b><span>전구 1개 = 2개 병렬 &gt; 2개 직렬 (가 = 다 &gt; 나)</span></li>
+  </ul>
+
+  <h2>4. 퀴즈</h2>
+  <div class="quiz">
+    <div id="quiz">
+      <p class="qt" id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+      <p class="why" id="qWhy" hidden></p>
+      <div class="qfoot"><span class="qnum" id="qNum"></span><button class="qbtn main" id="qNext" type="button" hidden>다음 →</button></div>
+    </div>
+    <div id="qEnd" hidden>
+      <p class="qt" id="qScore"></p>
+      <div class="qfoot" style="justify-content:flex-start"><button class="qbtn main" id="qRestart" type="button">새 10문제</button><button class="qbtn" id="qWrongOnly" type="button">틀린 것만 다시</button></div>
+    </div>
+  </div>
+  <p class="cap" id="qPool"></p>
+
+</main>
+
+<script>
+(function(){
+  // 퀴즈
+  var QS = [
+    {q:'전류를 방해하여 전기 에너지를 빛, 열 등으로 바꾸는 물체를 무엇이라고 할까?', a:'저항체', w:['도체','전원 장치','전류계'], why:'전구가 대표적인 저항체야. (1쪽)'},
+    {q:'전구와 같은 저항체를 간단히 무엇이라고 부르기도 할까?', a:'저항', w:['전압','전류','스위치'], why:'오늘은 전구 = 저항이야. (1쪽)'},
+    {q:'문제를 풀 때 전선에 의한 저항은 몇 Ω이라고 가정할까?', a:'0 Ω', w:['1 Ω','전구와 같은 값','무한대'], why:'저항체의 저항이 전선보다 훨씬 세서 전선 저항은 무시해. (1쪽)'},
+    {q:'전류가 흐르는 하나의 경로에 두 개 이상의 저항을 일렬로 연결하는 방법은?', a:'직렬연결', w:['병렬연결','열린 회로','접지'], why:'직렬 = 한 줄. (1쪽)'},
+    {q:'전류가 흐르는 경로가 둘 이상으로 갈라지고 각 경로에 저항을 연결하는 방법은?', a:'병렬연결', w:['직렬연결','단락','일렬연결'], why:'병렬 = 갈래. (1쪽)'},
+    {q:'직렬연결의 핵심으로 옳은 것은?', a:'전류는 같고, 전압을 나누어 갖는다', w:['전압은 같고, 전류를 나누어 갖는다','전류와 전압을 모두 나누어 갖는다','전류와 전압이 모두 같다'], why:'(2쪽)'},
+    {q:'병렬연결의 핵심으로 옳은 것은?', a:'전압은 같고, 전류를 나누어 갖는다', w:['전류는 같고, 전압을 나누어 갖는다','전류와 전압이 모두 같다','전류와 전압을 모두 나누어 갖는다'], why:'(3쪽)'},
+    {q:'직렬연결에서 전류에 대한 식으로 옳은 것은?', a:'I = I₁ = I₂', w:['I = I₁ + I₂','I = I₁ − I₂','I = I₁ × I₂'], why:'직렬은 어디서나 전류가 같아. (2쪽)'},
+    {q:'직렬연결에서 전압에 대한 식으로 옳은 것은?', a:'V = V₁ + V₂', w:['V = V₁ = V₂','V = V₁ − V₂','V = V₁ × V₂'], why:'나눠 걸린 전압을 더하면 전체 전압. (2쪽)'},
+    {q:'병렬연결에서 전류에 대한 식으로 옳은 것은?', a:'I = I₁ + I₂', w:['I = I₁ = I₂','I = I₁ − I₂','I = I₁ × I₂'], why:'갈래 전류를 더하면 전체 전류. (3쪽)'},
+    {q:'병렬연결에서 전압에 대한 식으로 옳은 것은?', a:'V = V₁ = V₂', w:['V = V₁ + V₂','V = V₁ − V₂','V = V₁ × V₂'], why:'병렬은 전압이 모두 같아. (3쪽)'},
+    {q:'수로 모형에서 직렬연결의 전류가 어디서나 같은 까닭과 비슷한 것은?', a:'물레방아를 지나도 흐르는 물의 양은 변하지 않는다', w:['물레방아를 지나면 물이 줄어든다','물이 높은 곳에서 낮은 곳으로만 흐른다','펌프가 물을 퍼 올린다'], why:'전류도 저항을 지나도 변하지 않아. (2쪽)'},
+    {q:'병렬연결에서 전압이 모두 같은 까닭은?', a:'모든 갈래가 같은 곳에서 갈라졌다가 같은 곳에서 다시 만나기 때문', w:['전류가 모두 같기 때문','전선의 저항이 크기 때문','전구가 한 줄로 이어져 있기 때문'], why:'출발 높이와 도착 높이가 같아서 높이 차(전압)가 같아. (4쪽)'},
+    {q:'저항을 직렬연결하는 것은 저항이 어떻게 되는 것과 같을까?', a:'길어지는 것', w:['굵어지는 것','짧아지는 것','가늘어지는 것'], why:'R 두 개 직렬 = 길이 2l, 저항 2R. (3쪽)'},
+    {q:'저항을 병렬연결하는 것은 저항이 어떻게 되는 것과 같을까?', a:'굵어지는 것', w:['길어지는 것','가늘어지는 것','짧아지는 것'], why:'R 두 개 병렬 = 단면적 2S. (4쪽)'},
+    {q:'저항을 직렬로 많이 연결할수록 전체 저항은?', a:'커진다', w:['작아진다','변하지 않는다','0이 된다'], why:'길어지니까 저항 ↑. (3쪽)'},
+    {q:'저항을 병렬로 많이 연결할수록 전체 저항은?', a:'작아진다', w:['커진다','변하지 않는다','두 배가 된다'], why:'굵어지니까 저항 ↓. (4쪽)'},
+    {q:'전압이 일정할 때, 저항을 직렬로 많이 연결할수록 전체 전류는?', a:'작아진다', w:['커진다','변하지 않는다','0이 된다'], why:'전체 저항이 커지니까. (3쪽)'},
+    {q:'전압이 일정할 때, 저항을 병렬로 많이 연결할수록 전체 전류는?', a:'커진다', w:['작아진다','변하지 않는다','0이 된다'], why:'전체 저항이 작아지니까. (4쪽)'},
+    {q:'전구를 직렬로 많이 연결할수록 전구 1개의 밝기는?', a:'어두워진다', w:['밝아진다','일정하다','먼저 지나는 전구만 밝다'], why:'전체 전류도 약해지고 전구 하나의 전압도 작아져. (3쪽)'},
+    {q:'전구를 병렬로 많이 연결할 때 전구 1개의 밝기는?', a:'일정하다', w:['어두워진다','밝아진다','모두 꺼진다'], why:'전구마다 전압이 그대로라 전류도 그대로야. (4쪽)'},
+    {q:'직렬연결에서 저항 1개의 연결이 끊어지면?', a:'모든 저항에 전류가 흐르지 않는다', w:['나머지 저항에는 전류가 흐른다','나머지 저항의 전류가 세진다','끊어진 저항만 꺼진다'], why:'길이 하나뿐이라 막혀. (3쪽)'},
+    {q:'병렬연결에서 저항 1개의 연결이 끊어지면?', a:'나머지 저항에는 전류가 흐른다', w:['모든 저항에 전류가 흐르지 않는다','나머지 저항의 전류가 세진다','전체 전류가 커진다'], why:'갈래가 여러 개라 나머지는 그대로야. (4쪽)'},
+    {q:'직렬연결에서 전압을 더 많이 가져가는 저항은?', a:'저항이 큰 쪽', w:['저항이 작은 쪽','전류가 먼저 지나는 쪽','모두 똑같이 가져간다'], why:'전류가 같으니 저항이 클수록 전압이 커야 해. (3쪽)'},
+    {q:'병렬연결에서 전류를 더 많이 가져가는 저항은?', a:'저항이 작은 쪽', w:['저항이 큰 쪽','전원에 가까운 쪽','모두 똑같이 가져간다'], why:'전압이 같으니 저항이 작을수록 전류가 세. (4쪽)'},
+    {q:'직렬연결에서 저항을 더 연결할 때, 저항 1개에 걸리는 전압은?', a:'작아진다', w:['커진다','일정하다','전체 전압과 같다'], why:'전체 전압을 더 많은 저항이 나눠 가져. (5쪽)'},
+    {q:'병렬연결에서 저항을 더 연결할 때, 저항 1개에 흐르는 전류는?', a:'일정하다', w:['작아진다','커진다','0이 된다'], why:'저항 1개에 걸리는 전압이 그대로라서. (5쪽)'},
+    {q:'O/X: 저항을 병렬연결하면 각 저항에 흐르는 전류의 세기는 작아진다.', a:'X', w:['O','알 수 없다','전압에 따라 O'], why:'각 저항의 전압이 그대로라 전류도 그대로야. (6쪽)'},
+    {q:'O/X: 저항을 직렬연결하면 각 저항에 흐르는 전류의 세기는 작아진다.', a:'O', w:['X','알 수 없다','먼저 지나는 저항만 O'], why:'전체 저항이 커져서 전류가 작아져. (6쪽)'},
+    {q:'O/X: 저항을 병렬연결하면 전체 전류의 세기는 강해진다.', a:'O', w:['X','알 수 없다','저항이 같을 때만 X'], why:'전체 저항이 작아지니까. (6쪽)'},
+    {q:'O/X: 같은 전구 2개를 직렬연결하면 전류가 먼저 지나가는 전구가 더 밝다.', a:'X', w:['O','전원에 가까우면 O','알 수 없다'], why:'직렬은 전류가 어디서나 같아서 밝기도 같아. (6쪽)'},
+    {q:'O/X: 저항을 병렬로 많이 연결할수록 전체 저항이 작아진다.', a:'O', w:['X','알 수 없다','3개까지만 O'], why:'굵어지는 것과 같아. (6쪽)'},
+    {q:'O/X: 병렬 회로에서 저항 1개의 연결이 끊어지면 나머지 저항에 흐르는 전류의 세기가 커진다.', a:'X', w:['O','알 수 없다','저항이 작으면 O'], why:'나머지 저항의 전압이 그대로라 전류도 그대로야. (6쪽)'},
+    {q:'O/X: 전구 15개를 병렬연결하면, 각 전구의 밝기는 전구 1개만 연결했을 때와 같다.', a:'O', w:['X','15배 밝다','15배 어둡다'], why:'병렬은 몇 개를 이어도 전구 하나의 밝기가 일정해. (6쪽)'},
+    {q:'O/X: 멀티탭에 꽂은 전기 기구들은 병렬연결이므로 각 기구에 흐르는 전류의 세기는 모두 같다.', a:'X', w:['O','알 수 없다','같은 기구일 때만 X'], why:'병렬에서 같은 건 전압이야. 전류는 기구마다 달라. (6쪽)'},
+    {q:'6 Ω 전구 1개를 6 V 전원에 연결했다. 전구에 흐르는 전류는?', a:'1 A', w:['6 A','36 A','0.5 A'], why:'6 ÷ 6 = 1 A. (6쪽)'},
+    {q:'6 Ω 전구 2개를 6 V 전원에 직렬연결했다. 회로 전체의 저항은?', a:'12 Ω', w:['6 Ω','3 Ω','36 Ω'], why:'직렬은 더하기: 6 + 6. (6쪽)'},
+    {q:'6 Ω 전구 2개를 6 V 전원에 직렬연결했다. 회로에 흐르는 전류와 전구 하나에 걸린 전압은?', a:'0.5 A, 3 V', w:['1 A, 6 V','2 A, 3 V','0.5 A, 6 V'], why:'6 ÷ 12 = 0.5 A, 전압은 둘이 나눠 3 V씩. (6쪽)'},
+    {q:'6 Ω 전구 2개를 6 V 전원에 병렬연결했다. 전구 하나에 걸린 전압과 흐르는 전류는?', a:'6 V, 1 A', w:['3 V, 0.5 A','6 V, 2 A','3 V, 1 A'], why:'병렬은 전압이 그대로 6 V, 6 ÷ 6 = 1 A. (6쪽)'},
+    {q:'6 Ω 전구 2개를 6 V 전원에 병렬연결했다. 전체 전류와 회로 전체의 저항은?', a:'2 A, 3 Ω', w:['1 A, 6 Ω','0.5 A, 12 Ω','2 A, 12 Ω'], why:'1 + 1 = 2 A, 6 ÷ 2 = 3 Ω. (6쪽)'},
+    {q:'같은 전구 가와 나가 병렬로 켜져 있다. 나의 갈래 스위치 S를 열면 전구 가의 밝기는?', a:'그대로다', w:['밝아진다','어두워진다','꺼진다'], why:'병렬이라 가에 걸린 전압이 그대로야. (7쪽)'},
+    {q:'같은 전구 가와 나가 병렬로 켜져 있다. 나의 갈래 스위치 S를 열면 전체 전류를 재는 전류계 A의 값은?', a:'작아진다', w:['커진다','그대로다','0이 된다'], why:'갈래 하나가 없어져 전체 전류가 줄어. (7쪽)'},
+    {q:'같은 전구 가와 나가 직렬로 연결된 회로에서 전구 나를 빼고 가만 연결했다. 옳은 것은?', a:'전체 저항은 작아지고 전구 가는 밝아진다', w:['전체 저항은 커지고 가는 어두워진다','전체 저항은 그대로이고 가의 밝기도 그대로다','전체 전류가 약해져 가는 어두워진다'], why:'저항이 하나 줄어 전체 전류가 세져. (7쪽)'},
+    {q:'12 V 전원에 R₁(4 Ω)과 R₂를 직렬연결했더니 2 A가 흘렀다. 회로 전체의 저항은?', a:'6 Ω', w:['24 Ω','8 Ω','2 Ω'], why:'12 ÷ 2 = 6 Ω. (7쪽)'},
+    {q:'12 V 전원에 R₁(4 Ω)과 R₂를 직렬연결했더니 2 A가 흘렀다. R₂의 저항은?', a:'2 Ω', w:['6 Ω','4 Ω','10 Ω'], why:'직렬은 더하기라 6 − 4 = 2 Ω. (7쪽)'},
+    {q:'R₁(2 Ω)과 R₂(3 Ω)를 병렬연결했더니 R₁의 갈래에 3 A가 흘렀다. 전원 장치의 전압은?', a:'6 V', w:['7 V','9 V','15 V'], why:'R₁ 전압 = 3 × 2 = 6 V, 병렬이라 전원도 6 V. (8쪽)'},
+    {q:'R₁(2 Ω)과 R₂(3 Ω)를 병렬연결했더니 R₁의 갈래에 3 A가 흘렀다. R₂에 흐르는 전류는?', a:'2 A', w:['3 A','1.5 A','4.5 A'], why:'R₂ 전압도 6 V → 6 ÷ 3 = 2 A. (8쪽)'},
+    {q:'6 V 전원에 같은 저항 R 두 개를 병렬연결했더니 전류계에 3 A가 흘렀다. 회로 전체의 저항은?', a:'2 Ω', w:['18 Ω','3 Ω','4 Ω'], why:'6 ÷ 3 = 2 Ω. (8쪽)'},
+    {q:'6 V 전원에 같은 저항 R 두 개를 병렬연결했더니 전체 3 A가 흘렀다. 저항 R 하나의 저항은?', a:'4 Ω', w:['2 Ω','1 Ω','12 Ω'], why:'하나에 3 ÷ 2 = 1.5 A, 6 ÷ 1.5 = 4 Ω. (8쪽)'},
+    {q:'같은 전구로 (가) 1개, (나) 2개 직렬, (다) 2개 병렬 회로를 만들었다. 전구 하나의 밝기를 바르게 비교한 것은?', a:'가 = 다 > 나', w:['가 > 나 > 다','다 > 가 > 나','나 > 가 = 다'], why:'가·다는 전구 하나에 1 A, 나는 0.5 A. (8쪽)'},
+
+  ];
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  var order=[], idx=0, right=0, wrong=[], retrying=false;
+  var qText=document.getElementById('qText'), qOpts=document.getElementById('qOpts'), qWhy=document.getElementById('qWhy'),
+      qNum=document.getElementById('qNum'), qNext=document.getElementById('qNext'), quiz=document.getElementById('quiz'), qEnd=document.getElementById('qEnd');
+  function start(list,isRetry){ retrying=!!isRetry; order=list; idx=0; right=0; wrong=[]; quiz.hidden=false; qEnd.hidden=true; show(); }
+  function show(){
+    var it=QS[order[idx]];
+    qText.textContent=it.q; qWhy.hidden=true; qNext.hidden=true;
+    qNum.textContent=(idx+1)+' / '+order.length+' · 맞힌 개수 '+right;
+    qOpts.innerHTML='';
+    shuffle([it.a].concat(it.w)).forEach(function(t){
+      var b=document.createElement('button'); b.type='button'; b.textContent=t;
+      b.onclick=function(){
+        qOpts.querySelectorAll('button').forEach(function(x){ x.disabled=true; if(x.textContent===it.a) x.classList.add('right'); });
+        if(t===it.a){ right++; } else { b.classList.add('wrong'); wrong.push(order[idx]); }
+        qWhy.textContent=(t===it.a?'⭕ 맞았어! ':'❌ 아쉽다. ')+it.why; qWhy.hidden=false;
+        qNum.textContent=(idx+1)+' / '+order.length+' · 맞힌 개수 '+right;
+        qNext.textContent=idx+1<order.length?'다음 →':'결과 보기';
+        qNext.hidden=false; qNext.focus({preventScroll:true});
+      };
+      qOpts.appendChild(b);
+    });
+  }
+  qNext.onclick=function(){ idx++; if(idx<order.length){ show(); } else { end(); } };
+  function end(){
+    quiz.hidden=true; qEnd.hidden=false; if(!retrying){ done+=order.length; SeeunTrack.quiz(right,order.length); } poolText();
+    var n=order.length;
+    document.getElementById('qScore').textContent=n+'문제 중 '+right+'개 맞혔어! '+(right===n?'완벽해 🎉':right>=n-2?'거의 다 왔어 👍':'틀린 것만 한 번 더 보자 💪');
+    document.getElementById('qWrongOnly').hidden=wrong.length===0;
+  }
+  document.getElementById('qWrongOnly').onclick=function(){ start(shuffle(wrong),true); };
+  var deck=[], pos=0, done=0;
+  function round(){
+    if(pos>=deck.length){ deck=shuffle(QS.map(function(_,i){return i})); pos=0; }
+    var r=deck.slice(pos,pos+10); pos+=10; start(r);
+  }
+  function poolText(){ document.getElementById('qPool').textContent=done>=QS.length?QS.length+'문제를 한 바퀴 다 풀었어! 👏 이제 다시 섞어서 나와.':'모두 '+QS.length+'문제 · 한 판에 10문제씩 겹치지 않게 나와 · 지금까지 '+done+'문제 풀었어'; }
+  document.getElementById('qRestart').onclick=round;
+  round(); poolText();
+})();
+</script>
+</body>
+</html>
