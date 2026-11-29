@@ -1,6 +1,9 @@
 // 복습방에 올라가는 단원 목록 — 새 단원을 만들면 맨 위에 한 줄 추가
 // date = 그 단원을 배운(사진을 받은) 날, subj = review.html 의 과목 키, plan = 「오늘 할 일」 칸 수
 window.LESSONS = [
+  // 역사 기말 예상문제 — 2026-11-29 (1학기 기말과 같은 방식)
+  {id:"hist-exam-1", date:"2026-11-29", subj:"hist", title:"★ 기말 예상문제 1회 (주제 19~40)", unit:"예상문제", pages:"110~195쪽", book:"해냄에듀", file:"lessons/hist-exam-1.html", plan:1, quiz:36},
+  {id:"hist-exam-2", date:"2026-11-29", subj:"hist", title:"★ 기말 예상문제 2회 (주제 19~40)", unit:"예상문제", pages:"110~195쪽", book:"해냄에듀", file:"lessons/hist-exam-2.html", plan:1, quiz:34},
   // 과학 — 2026-11-29
   {id:"sci-11-resistor-connection", date:"2026-11-29", subj:"sci", title:"저항의 연결 (직렬·병렬)", unit:"Ⅶ-1 · print 11", pages:"1~8쪽", book:"학교 프린트", file:"lessons/sci-11-resistor-connection.html", plan:4, quiz:50},
   // 과학 — 2026-11-21
