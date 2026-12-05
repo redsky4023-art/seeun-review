@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko" data-lesson="math-pythagoras-1205">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>피타고라스 정리 3문제 · 수학</title>
+<script src="track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FFFFFF;--ink:#1B2340;--muted:#6B7390;--line:#E3E7EF;--soft:#F4F6FA;--accent:#3B5BDB;--mark:#FFE45C;--ok:#0F9B83;--okbg:#E2F5F0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#8FA8FF;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E}}
+:root[data-theme="dark"]{--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#8FA8FF;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:1.8;padding:0 16px}
+.wrap{max-width:720px;margin:0 auto;padding:28px 0 64px}
+html.embed body{background:transparent;padding:0}
+html.embed .wrap{padding:8px 0 24px}
+html.embed .back{display:none}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+h1,h2{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.35}
+h1{font-size:30px}
+h2{font-size:24px;margin:44px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+h2 .no{color:var(--accent)}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+p{margin:8px 0}
+b{font-weight:700}
+mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;padding:0 1px}
+.prob{background:var(--soft);border-radius:14px;padding:14px 18px;margin:12px 0}
+.prob .ch{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:6px}
+.fig{display:block;width:100%;max-width:360px;height:auto;margin:10px auto 2px}
+.fig line{stroke:var(--ink);stroke-width:2}
+.fig circle{fill:var(--ink)}
+.fig text{fill:var(--ink);font-size:16px;font-family:"Noto Sans KR",sans-serif}
+.fig .it{font-style:italic}
+.fig .dash{stroke-dasharray:5 4;stroke-width:1.6}
+.fig .ra{fill:none;stroke-width:1.5}
+.fig .c1{stroke:#E8590C;stroke-width:3}
+.fig .c2{stroke:#3B5BDB;stroke-width:3}
+.fig .semi{fill:var(--soft);stroke:var(--ink);stroke-width:2}
+details{margin:12px 0;border:2px solid var(--line);border-radius:14px;padding:0 16px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;padding:12px 0;font-family:"Jua",sans-serif;font-size:19px;color:var(--accent);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶ ";font-size:14px}
+details[open] summary::before{content:"▼ "}
+.calc{font-variant-numeric:tabular-nums;background:var(--soft);border-radius:10px;padding:8px 14px;margin:8px 0;font-size:17px}
+.ans{background:var(--okbg);border-radius:12px;padding:10px 16px;margin:12px 0 4px;font-family:"Jua",sans-serif;font-size:21px}
+.tip{border-left:4px solid var(--mark);padding:2px 0 2px 12px;margin:12px 0 0;font-size:16px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;white-space:nowrap}
+th{font-weight:700}
+td.n{text-align:right;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.keys{margin:0;padding-left:1.2em}
+.keys li{margin:6px 0}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../">← 기말고사 공부방</a>
+  <h1>피타고라스 정리 3문제</h1>
+  <p class="sub">먼저 직접 풀어 보고, 그다음에 「풀이 보기」를 눌러 확인해요.</p>
+
+  <h2>먼저 기억할 것 하나</h2>
+  <ul class="keys">
+    <li><b>피타고라스 정리</b>: 직각삼각형에서 <mark>(빗변)² = (한 변)² + (다른 변)²</mark></li>
+    <li>세 문제 모두 <b>그림 안에 숨은 직각삼각형</b>을 찾아서, 각 변을 「두 조각의 제곱 합」으로 바꾸면 풀려요.</li>
+  </ul>
+
+  <h2><span class="no">26</span> 대각선이 직교하는 사각형</h2>
+  <div class="prob">
+    □ABCD에서 두 대각선이 직교한다. AB=9, BC=14, CD=12일 때, x²+y²의 값은? (단, O는 두 대각선의 교점, OA=x, OD=y)
+    <svg class="fig" viewBox="0 0 340 230" aria-label="대각선이 O에서 직각으로 만나는 사각형 ABCD">
+      <line class="c1" x1="106" y1="52" x2="92" y2="204"/><line class="c1" x1="212" y1="44" x2="298" y2="196"/>
+      <line class="c2" x1="106" y1="52" x2="212" y2="44"/><line class="c2" x1="92" y1="204" x2="298" y2="196"/>
+      <line x1="106" y1="52" x2="298" y2="196"/><line x1="92" y1="204" x2="212" y2="44"/>
+      <polyline class="ra" points="178,106 184,98 176,92" stroke="currentColor"/>
+      <text x="90" y="45">A</text><text x="214" y="36">D</text><text x="72" y="222">B</text><text x="304" y="214">C</text><text x="140" y="108">O</text>
+      <text class="it" x="134" y="72">x</text><text class="it" x="200" y="80">y</text><text class="it" x="118" y="160">b</text><text class="it" x="240" y="140">c</text>
+      <text x="66" y="130">9</text><text x="268" y="110">12</text><text x="190" y="222">14</text>
+    </svg>
+    <div class="ch"><span>① 26</span><span>② 27</span><span>③ 28</span><span>④ 29</span><span>⑤ 30</span></div>
+  </div>
+  <details>
+    <summary>풀이 보기</summary>
+    <p>대각선이 직각으로 만나니까 O를 중심으로 <mark>직각삼각형이 4개</mark> 생겨요. OB=b, OC=c 라고 이름을 붙여요.</p>
+    <div class="tbl"><table>
+      <tr><th>변</th><th>직각삼각형</th><th>피타고라스</th></tr>
+      <tr><td>AB (주황)</td><td>△AOB</td><td>9² = x² + b²</td></tr>
+      <tr><td>CD (주황)</td><td>△COD</td><td>12² = c² + y²</td></tr>
+      <tr><td>BC (파랑)</td><td>△BOC</td><td>14² = b² + c²</td></tr>
+      <tr><td>AD (파랑)</td><td>△AOD</td><td>AD² = x² + y²</td></tr>
+    </table></div>
+    <p><b>주황 두 변</b>을 더해도, <b>파랑 두 변</b>을 더해도 똑같이 <mark>x² + y² + b² + c²</mark> 이 돼요. 그래서</p>
+    <div class="calc">AB² + CD² = AD² + BC²</div>
+    <div class="calc">81 + 144 = (x² + y²) + 196</div>
+    <div class="calc">x² + y² = 225 − 196 = 29</div>
+    <div class="ans">답: ④ 29</div>
+    <p class="tip">대각선이 직교하는 사각형 → <b>마주 보는 변끼리 제곱해서 더하면 같다.</b> 외워 두면 바로 풀려요.</p>
+  </details>
+
+  <h2><span class="no">27</span> 직사각형 안의 한 점</h2>
+  <div class="prob">
+    직사각형 ABCD의 내부의 한 점 P에 대하여 CP=9, DP=11일 때, AP² − BP²의 값을 구하시오.
+    <svg class="fig" viewBox="0 0 360 220" aria-label="직사각형 ABCD 안의 점 P에서 가로세로로 점선을 그은 그림">
+      <line x1="40" y1="30" x2="320" y2="30"/><line x1="320" y1="30" x2="320" y2="190"/><line x1="320" y1="190" x2="40" y2="190"/><line x1="40" y1="190" x2="40" y2="30"/>
+      <line class="dash" x1="40" y1="120" x2="320" y2="120"/><line class="dash" x1="150" y1="30" x2="150" y2="190"/>
+      <line x1="150" y1="120" x2="40" y2="30"/><line x1="150" y1="120" x2="40" y2="190"/><line x1="150" y1="120" x2="320" y2="30"/><line x1="150" y1="120" x2="320" y2="190"/>
+      <circle cx="150" cy="120" r="4"/>
+      <text x="20" y="28">A</text><text x="326" y="28">D</text><text x="20" y="204">B</text><text x="326" y="204">C</text><text x="156" y="138">P</text>
+      <text class="it" x="90" y="114">p</text><text class="it" x="240" y="114">q</text><text class="it" x="156" y="64">r</text><text class="it" x="156" y="176">s</text>
+      <text x="250" y="70">11</text><text x="250" y="168">9</text>
+    </svg>
+  </div>
+  <details>
+    <summary>풀이 보기</summary>
+    <p>P에서 가로, 세로로 점선을 그으면 네 꼭짓점까지 가는 선이 모두 <mark>직각삼각형의 빗변</mark>이 돼요.<br>P에서 왼쪽 변까지 p, 오른쪽 q, 위쪽 r, 아래쪽 s 라고 해요.</p>
+    <div class="tbl"><table>
+      <tr><td>AP² = p² + r²</td><td>DP² = q² + r²</td></tr>
+      <tr><td>BP² = p² + s²</td><td>CP² = q² + s²</td></tr>
+    </table></div>
+    <p>빼 보면 p², q² 가 지워져요.</p>
+    <div class="calc">AP² − BP² = r² − s²</div>
+    <div class="calc">DP² − CP² = r² − s²</div>
+    <p>둘 다 r² − s² 라서 <b>값이 같아요.</b></p>
+    <div class="calc">AP² − BP² = DP² − CP² = 11² − 9² = 121 − 81 = 40</div>
+    <div class="ans">답: 40</div>
+    <p class="tip">같은 내용을 이렇게도 외워요: <b>AP² + CP² = BP² + DP²</b> (대각선 방향 꼭짓점끼리 묶어서 더하면 같다)</p>
+  </details>
+
+  <h2><span class="no">28</span> 세 변을 지름으로 하는 반원</h2>
+  <div class="prob">
+    ∠C=90°인 직각삼각형 ABC에서 AB, BC, CA를 지름으로 하는 반원의 넓이를 각각 P, Q, R이라 할 때, 다음 중 옳은 것은?
+    <svg class="fig" viewBox="0 0 320 260" aria-label="직각삼각형 세 변 위에 그린 반원 P, Q, R">
+      <path class="semi" d="M220,40 A103.1,103.1 0 0 0 60,170 Z"/>
+      <path class="semi" d="M60,170 A80,80 0 0 0 220,170 Z"/>
+      <path class="semi" d="M220,170 A65,65 0 0 0 220,40 Z"/>
+      <polyline class="ra" points="208,170 208,158 220,158" stroke="currentColor"/>
+      <text x="224" y="36">A</text><text x="40" y="176">B</text><text x="224" y="188">C</text>
+      <text class="it" x="110" y="90" style="font-size:22px">P</text><text class="it" x="132" y="220" style="font-size:22px">Q</text><text class="it" x="244" y="112" style="font-size:22px">R</text>
+    </svg>
+    <div class="ch"><span>① P=2(R−Q)</span><span>② Q=P−R</span><span>③ 2R=P+Q</span><span>④ P²=Q²+R²</span><span>⑤ 2R²=P²+Q²</span></div>
+  </div>
+  <details>
+    <summary>풀이 보기</summary>
+    <p>지름이 d인 반원의 넓이는 반지름이 d/2 이니까</p>
+    <div class="calc">½ × π × (d/2)² = (π/8) × d²</div>
+    <p>즉 반원의 넓이는 <mark>지름의 제곱에 똑같은 수(π/8)를 곱한 것</mark>이에요.</p>
+    <div class="calc">P = (π/8)·AB²,&nbsp; Q = (π/8)·BC²,&nbsp; R = (π/8)·CA²</div>
+    <p>∠C = 90° 이니까 피타고라스로 <b>AB² = BC² + CA²</b>. 양쪽에 π/8 을 곱하면</p>
+    <div class="calc">P = Q + R</div>
+    <p>이걸 옮기면 <b>Q = P − R</b> 이에요.</p>
+    <div class="ans">답: ②</div>
+    <p class="tip">빗변 위의 반원(P) = 나머지 두 반원의 합(Q + R). ④·⑤처럼 넓이를 또 제곱하면 틀려요.</p>
+  </details>
+
+  <h2>정답 한눈에</h2>
+  <div class="tbl"><table>
+    <tr><th>문제</th><td>26</td><td>27</td><td>28</td></tr>
+    <tr><th>정답</th><td class="n">④ 29</td><td class="n">40</td><td class="n">② Q=P−R</td></tr>
+  </table></div>
+</main>
+</body>
+</html>
