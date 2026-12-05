@@ -1,6 +1,7 @@
 // 복습방에 올라가는 단원 목록 — 새 단원을 만들면 맨 위에 한 줄 추가
 // date = 그 단원을 배운(사진을 받은) 날, subj = review.html 의 과목 키, plan = 「오늘 할 일」 칸 수
 window.LESSONS = [
+  {id:"hist-plan-1206", date:"2026-12-05", subj:"hist", title:"★ 역사 기말 공부 계획 체크표 (12/5 밤 ~ 12/6)", unit:"공부 계획", pages:"주제 19~40", book:"해냄에듀", file:"lessons/hist-plan-1206.html", plan:1, quiz:0},
   {id:"hist-extra-textbook", date:"2026-12-05", subj:"hist", title:"학습지에 없는 교과서·필기 모음 (주제 19~40)", unit:"교과서·필기 비교", pages:"110~193쪽", book:"해냄에듀", file:"lessons/hist-extra-textbook.html", plan:1, quiz:0},
   {id:"sci-12-coil-force", date:"2026-12-03", subj:"sci", title:"코일이 받는 힘 · 전동기", unit:"Ⅶ-2 · print 12", pages:"3~6쪽", book:"학교 프린트", file:"lessons/sci-12-coil-force.html", plan:1, quiz:0},
   {id:"sci-12-magnetic-field", date:"2026-12-03", subj:"sci", title:"자기장 · 코일 주위의 자기장", unit:"Ⅶ-2 · print 12", pages:"1~3쪽", book:"학교 프린트", file:"lessons/sci-12-magnetic-field.html", plan:1, quiz:0},

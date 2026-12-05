@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko" data-lesson="hist-plan-1206">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>역사 기말 공부 계획 · 체크표</title>
+<script src="track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FFFFFF;--ink:#1B2340;--muted:#6B7390;--line:#E3E7EF;--soft:#F4F6FA;--accent:#C2410C;--mark:#FFE45C;--ok:#0F9B83;--okbg:#E2F5F0;--no:#C8424B;--nobg:#FCE8E6;
+  --sea:#DCEBF5;--land:#F2EBDD;--landline:#D3C4A2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#FFA265;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E;--no:#FF8A80;--nobg:#3A1F1E;--sea:#16283A;--land:#353C4A;--landline:#545D72}}
+:root[data-theme="dark"]{--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#FFA265;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E;--no:#FF8A80;--nobg:#3A1F1E;--sea:#16283A;--land:#353C4A;--landline:#545D72}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:2.1;padding:0 16px}
+.wrap{max-width:720px;margin:0 auto;padding:28px 0 90px}
+html.embed body{background:transparent;padding:0} html.embed .wrap{padding:8px 0 24px} html.embed .back{display:none}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+h1,h2{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.35}
+h1{font-size:28px} h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+h3{font-family:"Jua",sans-serif;font-weight:400;font-size:19px;margin:18px 0 4px}
+.tl ul{margin:4px 0;padding-left:1.1em;line-height:2.1}
+h2 .pg{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--muted)}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0;line-height:1.6}
+p{margin:10px 0}
+.bl{font:inherit;font-weight:700;border:0;border-bottom:2px solid var(--accent);background:var(--soft);color:var(--ink);border-radius:6px 6px 0 0;padding:0 10px;margin:0 2px;cursor:pointer;min-width:70px;line-height:1.6}
+.bl span{visibility:hidden}
+.bl.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)} .bl.on span{visibility:visible}
+.law{border:1.5px solid var(--ink);padding:10px 14px;margin:14px 0;font-size:15.5px;line-height:1.7}
+.law .src{text-align:right;color:var(--muted)}
+.tip{background:var(--soft);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:16px;line-height:1.7}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding:10px 0;display:flex;gap:8px;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+.bar span{white-space:nowrap}.bar button{font:inherit;font-size:14px;padding:6px 10px!important;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 12px;cursor:pointer}
+.day{font-family:"Jua",sans-serif;font-size:22px;margin:30px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.6}
+.row input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--ok)}
+.row .t{font-weight:700;white-space:nowrap;min-width:118px;font-size:15px;color:var(--muted)}
+.row.done .what{text-decoration:line-through;color:var(--muted)}
+.row.rest .what{color:var(--muted)}
+.how{background:var(--soft);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15.5px;line-height:1.8}
+.prog{position:sticky;top:0;background:var(--bg);padding:8px 0;font-weight:700;border-bottom:2px solid var(--ink);z-index:2}
+.prog .bar2{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:4px}.prog .fill{height:100%;background:var(--ok);width:0}
+@media (max-width:480px){.row{flex-wrap:wrap}.row .t{min-width:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../index.html">← 공부방</a>
+  <h1>역사 기말 공부 계획</h1>
+  <p class="sub">끝낸 칸을 누르면 체크돼요. 체크는 이 폰(기기)에 저장돼요.</p>
+  <div class="how"><b>짧은 백지 하는 법 (주제당 5분)</b><br>① 제목만 보고 핵심 낱말 5개 · 연도 · 흐름 화살표(배경 → 전개 → 결과) 적기<br>② 학습지와 맞춰 보고 빠진 것만 빨간 펜<br>③ 빨간 펜 친 곳만 다음에 다시</div>
+  <div class="prog"><span id="cnt"></span><div class="bar2"><div class="fill" id="fill"></div></div></div>
+<div class="day">오늘 밤 · 12월 5일(토) 22:00 ~ 새벽 4:00</div>
+<label class="row"><input type="checkbox" data-k="c0"><span class="t">22:00 ~ 00:30</span><span class="what">빈칸 1회독 주제 19~40 (주제당 7분) · 틀린 빈칸에 ✓</span></label>
+<label class="row rest"><input type="checkbox" data-k="c1"><span class="t">00:30 ~ 00:45</span><span class="what">쉬기</span></label>
+<label class="row"><input type="checkbox" data-k="c2"><span class="t">00:45 ~ 02:45</span><span class="what">짧은 백지 주제 19~40 (주제당 5분) — 핵심 낱말 5개·연도·흐름 화살표 → 학습지와 맞춰 보고 빠진 것 빨간 펜</span></label>
+<label class="row rest"><input type="checkbox" data-k="c3"><span class="t">02:45 ~ 03:00</span><span class="what">쉬기</span></label>
+<label class="row"><input type="checkbox" data-k="c4"><span class="t">03:00 ~ 04:00</span><span class="what">✓ 표시한 빈칸만 다시 · <a href="hist-extra-textbook.html">「학습지에 없는 교과서·필기」</a> 훑기 (너무 졸리면 빼고 자기 → 내일 9시에)</span></label>
+<div class="day">내일 · 12월 6일(일) 9:00 ~</div>
+<label class="row"><input type="checkbox" data-k="c5"><span class="t">9:00 ~ 9:30</span><span class="what">어젯밤 빨간 펜·✓ 표시만 다시 보기</span></label>
+<label class="row"><input type="checkbox" data-k="c6"><span class="t">9:30 ~ 11:30</span><span class="what">기말 <a href="hist-exam-1.html">예상문제 1회</a> → 채점 → 틀린 주제 빈칸 다시</span></label>
+<label class="row rest"><input type="checkbox" data-k="c7"><span class="t">11:30 ~ 12:30</span><span class="what">점심</span></label>
+<label class="row"><input type="checkbox" data-k="c8"><span class="t">12:30 ~ 14:30</span><span class="what">기말 <a href="hist-exam-2.html">예상문제 2회</a> → 오답 정리</span></label>
+<label class="row"><input type="checkbox" data-k="c9"><span class="t">14:30 ~ 16:30</span><span class="what">진짜 백지 — 많이 틀린 주제 5~6개만</span></label>
+<label class="row rest"><input type="checkbox" data-k="c10"><span class="t">16:30 ~ 17:00</span><span class="what">쉬기</span></label>
+<label class="row"><input type="checkbox" data-k="c11"><span class="t">17:00 ~ 18:30</span><span class="what">비교표 만들기: 불평등 조약(난징·미일·강화도) · 청·일·조선 근대화 운동 · 3국 동맹 vs 3국 협상 · 연도 순서</span></label>
+<label class="row rest"><input type="checkbox" data-k="c12"><span class="t">18:30 ~ 19:30</span><span class="what">저녁</span></label>
+<label class="row"><input type="checkbox" data-k="c13"><span class="t">19:30 ~ 21:00</span><span class="what">전 범위 빈칸 3회독 — 틀렸던 것만 빠르게</span></label>
+<label class="row"><input type="checkbox" data-k="c14"><span class="t">21:00 ~</span><span class="what">교과서 그림·쌤 필기 한 번 훑고 일찍 자기</span></label>
+
+  <p style="margin-top:20px"><button id="reset" type="button" style="font:inherit;font-size:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 12px">체크 모두 지우기</button></p>
+</main>
+<script>
+(function(){
+  var KEY="hist-plan-1206", st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
+  var bs=[].slice.call(document.querySelectorAll(".row input"));
+  function upd(){
+    var n=0; bs.forEach(function(b){ b.closest(".row").classList.toggle("done",b.checked); if(b.checked)n++; });
+    document.getElementById("cnt").textContent="끝낸 칸 "+n+" / "+bs.length;
+    document.getElementById("fill").style.width=(n*100/bs.length)+"%";
+  }
+  bs.forEach(function(b){ b.checked=!!st[b.dataset.k]; b.onchange=function(){ st[b.dataset.k]=b.checked; try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){} upd(); }; });
+  document.getElementById("reset").onclick=function(){ if(!confirm("체크를 모두 지울까요?"))return; st={}; bs.forEach(function(b){b.checked=false;}); try{localStorage.removeItem(KEY);}catch(e){} upd(); };
+  upd();
+})();
+</script>
+</body>
+</html>
