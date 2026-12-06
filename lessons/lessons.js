@@ -2,7 +2,7 @@
 // date = 그 단원을 배운(사진을 받은) 날, subj = review.html 의 과목 키, plan = 「오늘 할 일」 칸 수
 window.LESSONS = [
   {id:"hist-concept-30-40", date:"2026-12-06", subj:"hist", title:"★ 역사 개념 문제 132개 (주제 30~40 · 학습지 위주)", unit:"개념 문제", pages:"150~195쪽", book:"해냄에듀", file:"lessons/hist-concept-30-40.html", plan:1, quiz:132},
-  {id:"hist-plan-1206", date:"2026-12-06", subj:"hist", title:"★ 오늘 밤 시간표 (12/6 21:40 ~ 새벽 4:00)", unit:"공부 계획", pages:"빈칸 29~40 → 백지 19~40", book:"해냄에듀", file:"lessons/hist-plan-1206.html", plan:1, quiz:0},
+  {id:"hist-plan-1206", date:"2026-12-06", subj:"hist", title:"★ 오늘 밤 시간표 (12/6 21:40 ~ 새벽 3:30)", unit:"공부 계획", pages:"빈칸 29~40 → 백지 19~40", book:"해냄에듀", file:"lessons/hist-plan-1206.html", plan:1, quiz:0},
   {id:"hist-concept-19-29", date:"2026-12-06", subj:"hist", title:"★ 역사 개념 문제 140개 (주제 19~29 · 학습지 위주)", unit:"개념 문제", pages:"110~149쪽", book:"해냄에듀", file:"lessons/hist-concept-19-29.html", plan:1, quiz:140},
   {id:"hist-extra-textbook", date:"2026-12-05", subj:"hist", title:"학습지에 없는 교과서·필기 모음 (주제 19~40)", unit:"교과서·필기 비교", pages:"110~193쪽", book:"해냄에듀", file:"lessons/hist-extra-textbook.html", plan:1, quiz:0},
   {id:"sci-12-coil-force", date:"2026-12-03", subj:"sci", title:"코일이 받는 힘 · 전동기", unit:"Ⅶ-2 · print 12", pages:"3~6쪽", book:"학교 프린트", file:"lessons/sci-12-coil-force.html", plan:1, quiz:0},
