@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<script src="lessons/lessons.js"></script>
+<script>document.write('<script src="lessons/lessons.js?v='+Date.now()+'"><\/script>')</script>
 <style>
 :root{--bg:#FFFFFF;--ink:#1B2340;--muted:#6B7390;--line:#E3E7EF;--soft:#F4F6FA;--mark:#FFE45C;--sci:#0F9B83;--his:#C2410C}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--mark:#C9A92A;--sci:#4DD3B8;--his:#FFA265}}
@@ -130,7 +130,7 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:15px}
     var sel = $("sel"); sel.textContent = "";
     list.forEach(function(l){ var o = document.createElement("option"); o.value = l.id; var tp = /주제 \d+/.exec(l.unit || ""); o.textContent = (tp ? tp[0] : md(l.date)) + " · " + l.title; o.selected = l.id === x.id; sel.appendChild(o); });
     $("pick").hidden = list.length < 2;
-    if(f.getAttribute("data-id") !== x.id){ f.setAttribute("data-id", x.id); f.style.height = "60vh"; f.src = x.file + "?embed=1"; }
+    if(f.getAttribute("data-id") !== x.id){ f.setAttribute("data-id", x.id); f.style.height = "60vh"; f.src = x.file + "?embed=1&v=" + Date.now(); }
   }
   document.querySelectorAll(".subj button").forEach(function(b){
     b.addEventListener("click", function(){ cur.subj = b.dataset.s; cur.id = null; ui("subj2", cur.subj); show(); });
