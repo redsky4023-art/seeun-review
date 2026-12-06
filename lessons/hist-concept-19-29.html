@@ -53,7 +53,10 @@ h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:30px;ma
 .th{font-family:Jua,sans-serif;font-weight:400;font-size:23px;margin:34px 0 0;padding:8px 12px;border-radius:12px;background:var(--soft);scroll-margin-top:10px}
 .score{flex-wrap:wrap}.score .bt{display:flex;gap:6px;flex-wrap:wrap}
 .mode{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--nobg);font-weight:700;font-size:15px}
-#note{margin:18px 0 0;border:2px solid var(--no);border-radius:14px;padding:6px 14px 14px;scroll-margin-top:10px}
+#note{position:fixed;left:0;right:0;top:0;bottom:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);padding:0 16px 40px}
+#note .cl{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:2px solid var(--no);display:flex;justify-content:space-between;align-items:center}
+#note .cl button{font:inherit;font-size:16px;font-weight:700;border:2px solid var(--no);background:var(--nobg);color:var(--ink);border-radius:12px;padding:8px 18px;cursor:pointer}
+#note .in{max-width:720px;margin:0 auto}
 #note h2{font-family:Jua,sans-serif;font-weight:400;font-size:24px;margin:8px 0 2px}
 #note h3{font-family:Jua,sans-serif;font-weight:400;font-size:19px;margin:16px 0 4px;color:var(--accent)}
 #note .wc{border-top:1px solid var(--line);padding:10px 0}
@@ -132,6 +135,7 @@ h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:30px;ma
     if(last && !any) last.hidden = true;
   }
   var note = document.getElementById("note");
+  var code = "";
   function showNote(){
     var ks = Object.keys(EVER).map(Number).sort(function(a, b){ return a - b; });
     if(!ks.length){ note.innerHTML = "<h2>📝 틀린 개념 정리</h2><p>아직 틀린 문제가 없어요. 문제를 풀고 다시 눌러 보세요!</p>"; }
@@ -142,9 +146,13 @@ h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:30px;ma
         if(q.topic !== t){ t = q.topic; h += "<h3>주제 " + t + " · " + esc(TT[t]) + "</h3>"; }
         h += "<div class='wc'><div class='wq'>" + esc(q.q) + "</div><div class='wa'>👉 " + esc(q.opts[q.a]) + (got[i] === q.a ? "<span class='ok'>✔ 다시 풀어서 맞힘</span>" : "") + "</div><div class='ww'>" + esc(q.why) + "</div></div>";
       });
-      var code = "틀린개념코드 " + document.documentElement.getAttribute("data-lesson") + " : " + ks.join(",");
+      code = "틀린개념코드 " + document.documentElement.getAttribute("data-lesson") + " : " + ks.join(",");
       h += "<div style='margin-top:16px;padding:12px;border-radius:12px;background:var(--nobg)'><b>📤 엄마에게 보내기</b><br>아래 글을 <b>꾹 눌러 전체 선택 → 복사</b>해서 카톡으로 보내 주세요. (복사 단추가 안 되면 화면 캡처해서 보내도 돼요)<textarea id='codeb' readonly style='display:block;width:100%;margin:8px 0;font:inherit;font-size:15px;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)' rows='3'></textarea><button type='button' id='sendb' style='font:inherit;font-size:16px;font-weight:700;border:2px solid var(--no);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 16px;cursor:pointer'>복사하기</button> <span id='sendm' style='font-size:14px'></span></div>";
       note.innerHTML = h;
+    }
+    note.innerHTML = "<div class='in'><div class='cl'><b>📝 틀린 개념</b><button type='button' id='clb'>✕ 닫기</button></div>" + note.innerHTML + "</div>"; note.hidden = false; note.scrollTop = 0; document.body.style.overflow = "hidden";
+    document.getElementById("clb").onclick = function(){ note.hidden = true; document.body.style.overflow = ""; };
+    if(document.getElementById("codeb")){
       var ta = document.getElementById("codeb"); ta.value = code;
       document.getElementById("sendb").onclick = function(){
         var ok = false;
@@ -153,7 +161,6 @@ h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:30px;ma
         document.getElementById("sendm").textContent = ok ? "복사했어요! 카톡에 붙여넣기 하세요." : "글이 선택됐어요. 「복사」를 눌러 주세요.";
       };
     }
-    note.hidden = false; note.scrollIntoView({behavior: "smooth"});
   }
   document.getElementById("nb").onclick = showNote;
   document.getElementById("ob").textContent = ONLY ? "전체 보기" : "틀린 것만 다시";
