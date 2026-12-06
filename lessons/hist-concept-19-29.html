@@ -142,13 +142,15 @@ h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:30px;ma
         if(q.topic !== t){ t = q.topic; h += "<h3>주제 " + t + " · " + esc(TT[t]) + "</h3>"; }
         h += "<div class='wc'><div class='wq'>" + esc(q.q) + "</div><div class='wa'>👉 " + esc(q.opts[q.a]) + (got[i] === q.a ? "<span class='ok'>✔ 다시 풀어서 맞힘</span>" : "") + "</div><div class='ww'>" + esc(q.why) + "</div></div>";
       });
-      h += "<p style='margin-top:14px'><button type='button' id='sendb' style='font:inherit;font-size:16px;font-weight:700;border:2px solid var(--no);background:var(--nobg);color:var(--ink);border-radius:12px;padding:10px 16px;cursor:pointer'>📤 엄마에게 틀린 개념 보내기</button></p>";
+      var code = "틀린개념코드 " + document.documentElement.getAttribute("data-lesson") + " : " + ks.join(",");
+      h += "<div style='margin-top:16px;padding:12px;border-radius:12px;background:var(--nobg)'><b>📤 엄마에게 보내기</b><br>아래 글을 <b>꾹 눌러 전체 선택 → 복사</b>해서 카톡으로 보내 주세요. (복사 단추가 안 되면 화면 캡처해서 보내도 돼요)<textarea id='codeb' readonly style='display:block;width:100%;margin:8px 0;font:inherit;font-size:15px;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)' rows='3'></textarea><button type='button' id='sendb' style='font:inherit;font-size:16px;font-weight:700;border:2px solid var(--no);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 16px;cursor:pointer'>복사하기</button> <span id='sendm' style='font-size:14px'></span></div>";
       note.innerHTML = h;
+      var ta = document.getElementById("codeb"); ta.value = code;
       document.getElementById("sendb").onclick = function(){
-        var t = "틀린개념코드 " + document.documentElement.getAttribute("data-lesson") + " : " + ks.join(",");
-        if(navigator.share){ navigator.share({text: t}).catch(function(){}); }
-        else if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){ alert("복사했어요! 카톡에 붙여넣기 해서 엄마에게 보내 주세요."); }, function(){ prompt("이 글을 복사해서 보내 주세요", t); }); }
-        else prompt("이 글을 복사해서 보내 주세요", t);
+        var ok = false;
+        try{ ta.focus(); ta.select(); ta.setSelectionRange(0, 99999); ok = document.execCommand("copy"); }catch(e){}
+        if(!ok && navigator.clipboard){ navigator.clipboard.writeText(code).then(function(){ document.getElementById("sendm").textContent = "복사했어요! 카톡에 붙여넣기 하세요."; }, function(){}); }
+        document.getElementById("sendm").textContent = ok ? "복사했어요! 카톡에 붙여넣기 하세요." : "글이 선택됐어요. 「복사」를 눌러 주세요.";
       };
     }
     note.hidden = false; note.scrollIntoView({behavior: "smooth"});
