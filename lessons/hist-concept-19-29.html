@@ -162,7 +162,12 @@ h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:30px;ma
       };
     }
   }
-  document.getElementById("nb").onclick = showNote;
+  // 공부방 틀(iframe) 안에서는 창이 화면 밖에 숨으므로 페이지를 따로 열어 보여 준다
+  document.getElementById("nb").onclick = function(){
+    if(document.documentElement.classList.contains("embed")){ try{ top.location.href = location.pathname + "#note"; return; }catch(e){ location.href = location.pathname + "#note"; return; } }
+    showNote();
+  };
+  if(location.hash === "#note") showNote();
   document.getElementById("ob").textContent = ONLY ? "전체 보기" : "틀린 것만 다시";
   document.getElementById("ob").onclick = function(){
     if(ONLY){ try{ localStorage.removeItem(OK); }catch(e){} location.reload(); return; }
