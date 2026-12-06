@@ -61,13 +61,14 @@ h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:30px;ma
 #note .wa{font-weight:700;font-size:17px;margin:2px 0}
 #note .wa .ok{color:var(--ok);font-size:14px;font-weight:500;margin-left:6px}
 #note .ww{font-size:15.5px}
+.qb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.qb button{font:inherit;font-size:14.5px;border:2px dashed var(--line);background:var(--bg);color:var(--muted);border-radius:12px;padding:6px 12px;cursor:pointer}
 </style>
 </head>
 <body>
 <main class="wrap">
   <a class="back" href="../index.html">← 공부방</a>
   <h1>역사 개념 문제 (주제 30~40)</h1>
-  <p class="sub">모르는 개념을 문제로 익히기 · 132문제 · 답을 누르면 바로 해설이 나와요. 다 풀면 아래 「틀린 개념」을 눌러 틀린 것만 모아 보세요.</p>
+  <p class="sub">모르는 개념을 문제로 익히기 · 132문제 · 답을 누르면 바로 해설이 나와요. 모르면 「🤔 모르겠어」, 다시 풀고 싶으면 「↺ 다시 풀기」. 다 풀면 아래 「틀린 개념」을 눌러 틀린 것만 모아 보세요.</p>
   <nav class="tn"><a href="#t30">30 빈 체제·1848년 혁명</a><a href="#t31">31 국민 국가</a><a href="#t32">32 미국·라틴 아메리카</a><a href="#t33">33 산업 혁명</a><a href="#t34">34 제국주의</a><a href="#t35">35 서아시아</a><a href="#t36">36 인도</a><a href="#t37">37 동아시아 개항</a><a href="#t38">38 근대화 운동</a><a href="#t39">39 일본 침략·신해혁명</a><a href="#t40">40 제1차 세계 대전</a></nav>
   <div id="exam"></div>
   <section id="note" hidden></section>
@@ -92,16 +93,23 @@ h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:30px;ma
     if(q.flow) h += '<div class="flow">' + q.flow.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('<i>→</i>') + '</div>';
     if(q.chat) h += '<div class="chat">' + q.chat.map(function(c){ return '<div><b>' + esc(c[0]) + '</b> ' + esc(c[1]) + '</div>'; }).join('') + '</div>';
     if(q.bogi) h += '<div class="bogi">' + q.bogi.map(function(x){ return '<div>' + esc(x) + '</div>'; }).join('') + '</div>';
-    h += '<div class="opts">' + q.opts.map(function(o, k){ return '<button type="button" data-k="' + k + '">' + N[k] + ' ' + esc(o) + '</button>'; }).join('') + '</div><div class="why" hidden></div>';
+    h += '<div class="opts">' + q.opts.map(function(o, k){ return '<button type="button" data-k="' + k + '">' + N[k] + ' ' + esc(o) + '</button>'; }).join('') + '</div><div class="why" hidden></div><div class="qb"><button type="button" class="dk">🤔 모르겠어</button><button type="button" class="rt" hidden>↺ 다시 풀기</button></div>';
     var d = document.createElement("section"); d.className = "q"; d.innerHTML = h; exam.appendChild(d);
     d.querySelectorAll(".opts button").forEach(function(b){ b.onclick = function(){ if(got[i] === undefined){ got[i] = +b.dataset.k; save(); show(i, d); score(true); } }; });
+    d.querySelector(".dk").onclick = function(){ if(got[i] === undefined){ got[i] = -1; save(); show(i, d); score(true); } };
+    d.querySelector(".rt").onclick = function(){ delete got[i]; save(); unshow(d); score(false); };
     if(got[i] !== undefined) show(i, d);
   });
   function show(i, d){
     var q = QS[i], k = got[i], bs = d.querySelectorAll(".opts button");
-    bs[q.a].classList.add("right"); if(k !== q.a) bs[k].classList.add("wrong");
+    bs[q.a].classList.add("right"); if(k !== q.a && k >= 0) bs[k].classList.add("wrong");
+    d.querySelector(".dk").hidden = true; d.querySelector(".rt").hidden = false;
     var w = d.querySelector(".why"); w.hidden = false;
-    w.innerHTML = (k === q.a ? '<b class="o">⭕ 정답!</b> ' : '<b class="x">❌ 정답은 ' + N[q.a] + '</b> ') + esc(q.why) + ' <span style="color:var(--muted)">· 주제 ' + q.topic + ' (' + esc(q.pages) + ')</span>';
+    w.innerHTML = (k === q.a ? '<b class="o">⭕ 정답!</b> ' : k < 0 ? '<b class="x">🤔 정답은 ' + N[q.a] + '</b> ' : '<b class="x">❌ 정답은 ' + N[q.a] + '</b> ') + esc(q.why) + ' <span style="color:var(--muted)">· 주제 ' + q.topic + ' (' + esc(q.pages) + ')</span>';
+  }
+  function unshow(d){
+    d.querySelectorAll(".opts button").forEach(function(b){ b.classList.remove("right", "wrong"); });
+    d.querySelector(".why").hidden = true; d.querySelector(".dk").hidden = false; d.querySelector(".rt").hidden = true;
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(got)); }catch(e){} }
   function score(fresh){
