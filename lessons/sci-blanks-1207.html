@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko" data-lesson="sci-blanks-1207">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>과학 기말 빈칸 (6단원)</title>
+<script src="track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FFFFFF;--ink:#1B2340;--muted:#6B7390;--line:#E3E7EF;--soft:#F4F6FA;--accent:#C2410C;--mark:#FFE45C;--ok:#0F9B83;--okbg:#E2F5F0;--no:#C8424B;--nobg:#FCE8E6;
+  --sea:#DCEBF5;--land:#F2EBDD;--landline:#D3C4A2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#FFA265;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E;--no:#FF8A80;--nobg:#3A1F1E;--sea:#16283A;--land:#353C4A;--landline:#545D72}}
+:root[data-theme="dark"]{--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#FFA265;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E;--no:#FF8A80;--nobg:#3A1F1E;--sea:#16283A;--land:#353C4A;--landline:#545D72}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:2.1;padding:0 16px}
+.wrap{max-width:720px;margin:0 auto;padding:28px 0 90px}
+html.embed body{background:transparent;padding:0} html.embed .wrap{padding:8px 0 24px} html.embed .back{display:none}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+h1,h2{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.35}
+h1{font-size:28px} h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+h3{font-family:"Jua",sans-serif;font-weight:400;font-size:19px;margin:18px 0 4px}
+.tl ul{margin:4px 0;padding-left:1.1em;line-height:2.1}
+h2 .pg{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--muted)}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0;line-height:1.6}
+p{margin:10px 0}
+.bl{font:inherit;font-weight:700;border:0;border-bottom:2px solid var(--accent);background:var(--soft);color:var(--ink);border-radius:6px 6px 0 0;padding:0 10px;margin:0 2px;cursor:pointer;min-width:70px;line-height:1.6}
+.bl span{visibility:hidden}
+.bl.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)} .bl.on span{visibility:visible}
+.law{border:1.5px solid var(--ink);padding:10px 14px;margin:14px 0;font-size:15.5px;line-height:1.7}
+.law .src{text-align:right;color:var(--muted)}
+.tip{background:var(--soft);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:16px;line-height:1.7}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding:10px 0;display:flex;gap:8px;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+.bar span{white-space:nowrap}.bar button{font:inherit;font-size:14px;padding:6px 10px!important;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 12px;cursor:pointer}
+.day{font-family:"Jua",sans-serif;font-size:22px;margin:30px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.6}
+.row input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--ok)}
+.row .t{font-weight:700;white-space:nowrap;min-width:118px;font-size:15px;color:var(--muted)}
+.row.done .what{text-decoration:line-through;color:var(--muted)}
+.row.rest .what{color:var(--muted)}
+.how{background:var(--soft);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15.5px;line-height:1.8}
+.prog{position:sticky;top:0;background:var(--bg);padding:8px 0;font-weight:700;border-bottom:2px solid var(--ink);z-index:2}
+.prog .bar2{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:4px}.prog .fill{height:100%;background:var(--ok);width:0}
+@media (max-width:480px){.row{flex-wrap:wrap}.row .t{min-width:0}}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:8px 0 4px}.cmp th,.cmp td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}.cmp th{background:var(--soft);font-weight:700}
+details{border:2px solid var(--line);border-radius:14px;margin:14px 0;padding:4px 14px}
+details[open]{border-color:var(--ink)}
+summary{font-family:"Jua",sans-serif;font-size:21px;cursor:pointer;padding:8px 0;list-style:none}
+summary::-webkit-details-marker{display:none} summary::before{content:"▶ ";font-size:14px} details[open] summary::before{content:"▼ "}
+summary .pg{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--muted)}
+ol.q{padding-left:1.4em;margin:6px 0} ol.q li{margin:8px 0;line-height:2.2}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.tools button{font:inherit;font-size:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:4px 12px;cursor:pointer}
+.cntu{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../index.html">← 공부방</a>
+  <h1>과학 기말 빈칸 (6단원)</h1>
+  <p class="sub">빈칸을 누르면 답이 보여요. 먼저 머릿속으로 답을 말하고 눌러 보기! 단원 제목을 누르면 펼쳐져요.</p>
+  <div class="how">단원마다 <b>빈칸 20분 → 백지 20분</b>.<br>빈칸: 처음엔 한 번 쭉 풀고, 틀린 건 「다시 가리기」로 한 번 더.<br>백지: 교과서·프린트를 덮고 제목 틀 → 내용 채우기 → 이 페이지 열어서 맞춰 보고 빨간 펜.</div>
+<details id="u1"><summary>1단원 · 원소와 주기율표 <span class="pg">교과서 147쪽 · 빈칸 22개</span></summary>
+<div class="tools"><button type="button" class="all">모두 보이기</button><button type="button" class="hide">다시 가리기</button><span class="cntu"></span></div>
+<ol class="q">
+<li>성질이 비슷한 원소는 주기율표의 <button type="button" class="bl"><span>같은 족</span></button>(세로줄)에 있다.</li>
+<li>주기(가로줄) = <button type="button" class="bl"><span>전자 껍질 수</span></button> · 족(세로줄) = <button type="button" class="bl"><span>가장 바깥 껍질 전자 수</span></button></li>
+<li>주기율표 왼쪽은 <button type="button" class="bl"><span>금속</span></button>, 오른쪽은 <button type="button" class="bl"><span>비금속</span></button></li>
+<li>성질을 모르는 원소도 <button type="button" class="bl"><span>같은 족</span></button>에 있는 다른 원소의 성질을 알면 예측할 수 있다.</li>
+<li>1족 원소 중 수소(H)를 뺀 리튬·나트륨·칼륨 = <button type="button" class="bl"><span>알칼리 금속</span></button></li>
+<li>알칼리 금속의 특징: 실온에서 <button type="button" class="bl"><span>고체</span></button> · <button type="button" class="bl"><span>은백색</span></button> 금속 · <button type="button" class="bl"><span>무른</span></button> 성질 · 반응성이 커서 <button type="button" class="bl"><span>금방 산화</span></button>됨</li>
+<li>알칼리 금속은 물과 <button type="button" class="bl"><span>격렬히</span></button> 반응한다. 페놀프탈레인 용액을 넣으면 투명 → <button type="button" class="bl"><span>빨간색</span></button> = <button type="button" class="bl"><span>염기성</span></button></li>
+<li>알칼리 금속은 원자핵에서 <button type="button" class="bl"><span>멀어질수록</span></button>(아래로 갈수록) 반응성이 커진다. 전기적인 힘이 <button type="button" class="bl"><span>약해져서</span></button></li>
+<li>18족 헬륨·네온·아르곤 = <button type="button" class="bl"><span>비활성 기체</span></button> · 실온에서 <button type="button" class="bl"><span>기체</span></button> · <button type="button" class="bl"><span>무색무취</span></button></li>
+<li>18족은 다른 원소와 거의 <button type="button" class="bl"><span>반응하지 않는다</span></button>. 예: 헬륨 비행선, 네온 간판</li>
+<li>옥텟 규칙: 원자가 화학 결합으로 가장 바깥 껍질에 전자 <button type="button" class="bl"><span>8</span></button>개를 채워 안정해지려는 경향 (헬륨은 2개)</li>
+<li>1원자 분자 = <button type="button" class="bl"><span>하나의 원자</span></button>로 이루어진 분자 (예: 헬륨)</li>
+</ol></details>
+<details id="u2"><summary>2단원 · 원자·분자·이온 <span class="pg">교과서 152~157쪽 + 이온식 표 · 빈칸 68개</span></summary>
+<div class="tools"><button type="button" class="all">모두 보이기</button><button type="button" class="hide">다시 가리기</button><span class="cntu"></span></div>
+<ol class="q">
+<li>원자들이 결합하여 만들어진 새로운 입자 = <button type="button" class="bl"><span>분자</span></button></li>
+<li>분자는 물질의 <button type="button" class="bl"><span>성질</span></button>을 나타낸다. 산소 분자가 쪼개져 원자가 되면 산소 기체의 성질은 <button type="button" class="bl"><span>없어진다</span></button>.</li>
+<li>헬륨·알루미늄처럼 <button type="button" class="bl"><span>원자</span></button>가 그 물질의 성질을 나타내는 것도 있다.</li>
+<li>산소 분자 = 산소 원자 <button type="button" class="bl"><span>2</span></button>개 · 물 분자 = 산소 원자 <button type="button" class="bl"><span>1</span></button>개 + 수소 원자 <button type="button" class="bl"><span>2</span></button>개</li>
+<li>화학식 1단계: 분자를 이루는 원자의 <button type="button" class="bl"><span>종류</span></button>를 원소 기호로 · 2단계: 원자의 <button type="button" class="bl"><span>개수</span></button>를 원소 기호 <button type="button" class="bl"><span>오른쪽 아래</span></button>에 작게 (1은 생략)</li>
+<li>5H₂O에서 5 = <button type="button" class="bl"><span>분자 수</span></button> · 2 = <button type="button" class="bl"><span>원자 수</span></button></li>
+<li>7CO₂ → 탄소 원자 <button type="button" class="bl"><span>7</span></button>개, 산소 원자 <button type="button" class="bl"><span>14</span></button>개</li>
+<li>원자는 원자핵의 (+)전하량과 전자의 (−)전하량이 같아 전기적으로 <button type="button" class="bl"><span>중성</span></button></li>
+<li>원자에서 <button type="button" class="bl"><span>전자</span></button>가 이동하여 전하를 띤 입자 = <button type="button" class="bl"><span>이온</span></button></li>
+<li>전자를 <button type="button" class="bl"><span>잃으면</span></button> (+)전하 = <button type="button" class="bl"><span>양이온</span></button> · 전자를 <button type="button" class="bl"><span>얻으면</span></button> (−)전하 = <button type="button" class="bl"><span>음이온</span></button></li>
+<li>이온식: 원소 기호 <button type="button" class="bl"><span>오른쪽 위</span></button>에 잃거나 얻은 전자 수와 전하 종류 (1개면 숫자 생략)</li>
+<li>양이온 이름 = 원소 이름 + <button type="button" class="bl"><span>이온</span></button> · 음이온 이름 = 원소 이름 + <button type="button" class="bl"><span>화 이온</span></button></li>
+<li>산소·염소는 <button type="button" class="bl"><span>산화</span></button> 이온, <button type="button" class="bl"><span>염화</span></button> 이온이라고 부른다.</li>
+<li>메테인 <button type="button" class="bl"><span>CH₄</span></button> · 물 <button type="button" class="bl"><span>H₂O</span></button> · 질소 <button type="button" class="bl"><span>N₂</span></button> · 일산화 탄소 <button type="button" class="bl"><span>CO</span></button></li>
+<li>암모니아 <button type="button" class="bl"><span>NH₃</span></button> · 염화 수소 <button type="button" class="bl"><span>HCl</span></button> · 산소 <button type="button" class="bl"><span>O₂</span></button> · 과산화 수소 <button type="button" class="bl"><span>H₂O₂</span></button></li>
+<li>수소 <button type="button" class="bl"><span>H₂</span></button> · 이산화 탄소 <button type="button" class="bl"><span>CO₂</span></button> · 오존 <button type="button" class="bl"><span>O₃</span></button></li>
+<li>탄산 이온 <button type="button" class="bl"><span>CO₃²⁻</span></button> · 황화 이온 <button type="button" class="bl"><span>S²⁻</span></button> · 염화 이온 <button type="button" class="bl"><span>Cl⁻</span></button> · 질산 이온 <button type="button" class="bl"><span>NO₃⁻</span></button></li>
+<li>과망가니즈산 이온 <button type="button" class="bl"><span>MnO₄⁻</span></button> (<button type="button" class="bl"><span>보라색</span></button>) · 황산 이온 <button type="button" class="bl"><span>SO₄²⁻</span></button> · 산화 이온 <button type="button" class="bl"><span>O²⁻</span></button> · 수산화 이온 <button type="button" class="bl"><span>OH⁻</span></button></li>
+<li>수소 이온 <button type="button" class="bl"><span>H⁺</span></button> · 리튬 이온 <button type="button" class="bl"><span>Li⁺</span></button> · 은 이온 <button type="button" class="bl"><span>Ag⁺</span></button> · 구리 이온 <button type="button" class="bl"><span>Cu²⁺</span></button> (<button type="button" class="bl"><span>파란색</span></button>) · 마그네슘 이온 <button type="button" class="bl"><span>Mg²⁺</span></button></li>
+<li>칼륨 이온 <button type="button" class="bl"><span>K⁺</span></button> · 베릴륨 이온 <button type="button" class="bl"><span>Be²⁺</span></button> · 칼슘 이온 <button type="button" class="bl"><span>Ca²⁺</span></button> · 나트륨 이온 <button type="button" class="bl"><span>Na⁺</span></button> · 암모늄 이온 <button type="button" class="bl"><span>NH₄⁺</span></button></li>
+<li>이온이 든 수용액에 전류를 흘리면 양이온은 <button type="button" class="bl"><span>(−)극</span></button>, 음이온은 <button type="button" class="bl"><span>(+)극</span></button>으로 이동한다. 이온이 <button type="button" class="bl"><span>전하</span></button>를 띠고 있기 때문</li>
+<li>황산 구리(Ⅱ) 수용액: 파란색 <button type="button" class="bl"><span>구리 이온</span></button>이 (−)극 쪽으로 · 과망가니즈산 칼륨 수용액: 보라색 <button type="button" class="bl"><span>과망가니즈산 이온</span></button>이 (+)극 쪽으로</li>
+<li>CuSO₄ → <button type="button" class="bl"><span>Cu²⁺</span></button> + <button type="button" class="bl"><span>SO₄²⁻</span></button> · KMnO₄ → <button type="button" class="bl"><span>K⁺</span></button> + <button type="button" class="bl"><span>MnO₄⁻</span></button> · NaCl → <button type="button" class="bl"><span>Na⁺</span></button> + <button type="button" class="bl"><span>Cl⁻</span></button></li>
+</ol></details>
+<details id="u3"><summary>3단원 · 마찰 전기 · 정전기 유도 · 검전기 <span class="pg">print 8 · 9 · 빈칸 30개</span></summary>
+<div class="tools"><button type="button" class="all">모두 보이기</button><button type="button" class="hide">다시 가리기</button><span class="cntu"></span></div>
+<ol class="q">
+<li>마찰 전기 = 종류가 <button type="button" class="bl"><span>다른</span></button> 두 물체를 문지를 때 생기는 전기 · 흐르지 않고 머물러 있어 <button type="button" class="bl"><span>정전기</span></button>의 한 종류</li>
+<li>문지르면 <button type="button" class="bl"><span>전자</span></button>가 한 물체에서 다른 물체로 이동한다. <button type="button" class="bl"><span>원자핵</span></button>은 움직이지 않는다.</li>
+<li>전자를 얻은 물체 → <button type="button" class="bl"><span>(−)</span></button>전하로 대전 · 전자를 잃은 물체 → <button type="button" class="bl"><span>(+)</span></button>전하로 대전</li>
+<li><button type="button" class="bl"><span>대전</span></button> = 전기를 띠는 현상 · <button type="button" class="bl"><span>대전체</span></button> = 전기를 띤 물체 · <button type="button" class="bl"><span>전하량</span></button> = 전하의 양</li>
+<li>다른 종류 전하끼리 끌어당김 = <button type="button" class="bl"><span>인력</span></button> · 같은 종류끼리 밀어냄 = <button type="button" class="bl"><span>척력</span></button></li>
+<li>건조한 겨울엔 정전기가 잘 생김 · 전하를 잃는 현상 = <button type="button" class="bl"><span>방전</span></button></li>
+<li>전자만 이동하는 이유: 원자핵은 제자리에 붙들려 있고, 바깥 전자는 원자핵이 당기는 힘을 <button type="button" class="bl"><span>적게</span></button> 받아서</li>
+<li>(−)로 대전된 물체에는 (−)만 있는 게 아니라 (−)가 <button type="button" class="bl"><span>더 많은</span></button> 것</li>
+<li>정전기 유도: 대전체 <button type="button" class="bl"><span>가까운</span></button> 쪽은 대전체와 <button type="button" class="bl"><span>다른</span></button> 전하, <button type="button" class="bl"><span>먼</span></button> 쪽은 <button type="button" class="bl"><span>같은</span></button> 전하 (닿지 않음)</li>
+<li>대전체와 금속 사이엔 항상 <button type="button" class="bl"><span>인력</span></button> → 금속이 끌려옴 · 대전체를 치우면 다시 <button type="button" class="bl"><span>중성</span></button></li>
+<li>정전기 유도로 움직이는 것은 <button type="button" class="bl"><span>전자</span></button>뿐 · 고무·종이는 <button type="button" class="bl"><span>약하게</span></button> 일어남 (풍선에 종잇조각)</li>
+<li>검전기: 금속박이 벌어지면 <button type="button" class="bl"><span>대전</span></button>된 상태, 벌어지지 않으면 대전되지 않은 상태 · 많이 대전될수록 <button type="button" class="bl"><span>더 벌어짐</span></button></li>
+<li>금속박이 벌어지는 이유: 두 금속박이 <button type="button" class="bl"><span>같은</span></button> 전하 → <button type="button" class="bl"><span>척력</span></button></li>
+<li>검전기 전체 대전: 대전체 가까이 → <button type="button" class="bl"><span>손 대기</span></button> → <button type="button" class="bl"><span>손</span></button> 먼저 치우기 → 대전체 치우기 → 대전체와 <button type="button" class="bl"><span>반대</span></button> 전하</li>
+<li>손을 먼저 치우는 이유: 대전체를 먼저 치우면 전자가 <button type="button" class="bl"><span>손으로 되돌아가</span></button> 중성이 되기 때문</li>
+</ol></details>
+<details id="u4"><summary>4단원 · 전류·전압·저항 <span class="pg">print 10 · 빈칸 42개</span></summary>
+<div class="tools"><button type="button" class="all">모두 보이기</button><button type="button" class="hide">다시 가리기</button><span class="cntu"></span></div>
+<ol class="q">
+<li>전류 = (−)전하를 띤 <button type="button" class="bl"><span>전자</span></button>가 전선을 따라 이동하며 생기는 전하의 흐름</li>
+<li>전자의 이동: <button type="button" class="bl"><span>(−)극 → (+)극</span></button> · 전류의 방향: <button type="button" class="bl"><span>(+)극 → (−)극</span></button> (전자 방향의 <button type="button" class="bl"><span>반대</span></button>)</li>
+<li>열린 회로: 끊어져서 전류가 <button type="button" class="bl"><span>안 흐름</span></button>, 전자는 <button type="button" class="bl"><span>불규칙하게</span></button> 움직임 · 닫힌 회로: 전류가 흐름</li>
+<li>전류의 세기 = <button type="button" class="bl"><span>1초</span></button> 동안 전선의 단면을 지나는 전하의 양 · 단위 <button type="button" class="bl"><span>A(암페어)</span></button></li>
+<li>1 A = <button type="button" class="bl"><span>1000</span></button> mA</li>
+<li>전압 = 전류를 계속 흐르게 하는 <button type="button" class="bl"><span>원인</span></button> · 단위 <button type="button" class="bl"><span>V(볼트)</span></button> · 수로 모형에서 <button type="button" class="bl"><span>물의 높이 차</span></button></li>
+<li>수로 모형: 펌프 = <button type="button" class="bl"><span>전지</span></button> · 수로 = <button type="button" class="bl"><span>전선</span></button> · 물레방아 = <button type="button" class="bl"><span>전구</span></button> · 물의 흐름 = <button type="button" class="bl"><span>전류</span></button></li>
+<li>전압이 2배 → 전류 <button type="button" class="bl"><span>2배</span></button> (전류 ∝ 전압, <button type="button" class="bl"><span>비례</span></button>)</li>
+<li>저항 = 전류의 흐름을 <button type="button" class="bl"><span>방해</span></button>하는 정도 · 단위 <button type="button" class="bl"><span>Ω(옴)</span></button></li>
+<li>저항이 생기는 이유: 전자가 이동하면서 <button type="button" class="bl"><span>원자와 충돌</span></button>하기 때문</li>
+<li>저항 모형: 구슬 = <button type="button" class="bl"><span>전자</span></button> · 못 = <button type="button" class="bl"><span>원자</span></button></li>
+<li>길이가 길수록 저항 <button type="button" class="bl"><span>커짐</span></button> · 단면적이 클수록(굵을수록) 저항 <button type="button" class="bl"><span>작아짐</span></button> · <button type="button" class="bl"><span>물질의 종류</span></button>마다 다름</li>
+<li>저항이 2배 → 전류 <button type="button" class="bl"><span>1/2배</span></button> (전류 ∝ 1/저항, <button type="button" class="bl"><span>반비례</span></button>)</li>
+<li>옴의 법칙: 전류는 전압에 <button type="button" class="bl"><span>비례</span></button>, 저항에 <button type="button" class="bl"><span>반비례</span></button> · I = <button type="button" class="bl"><span>V / R</span></button> · V = <button type="button" class="bl"><span>I × R</span></button> · R = <button type="button" class="bl"><span>V / I</span></button></li>
+<li>전류-전압 그래프: 기울기가 가파를수록 저항이 <button type="button" class="bl"><span>작다</span></button> (기울기 = 저항의 <button type="button" class="bl"><span>역수</span></button>)</li>
+<li>2 Ω 전선에 6 V → 전류 <button type="button" class="bl"><span>3 A</span></button> = <button type="button" class="bl"><span>3000 mA</span></button></li>
+<li>10 Ω에 10 V → 1 A. 전압을 20 V로 → 저항은 <button type="button" class="bl"><span>그대로 10 Ω</span></button>, 전류 <button type="button" class="bl"><span>2 A</span></button></li>
+<li>도체 예 <button type="button" class="bl"><span>구리</span></button> · 부도체 예 <button type="button" class="bl"><span>고무</span></button> · 반도체 예 <button type="button" class="bl"><span>규소</span></button></li>
+</ol></details>
+<details id="u5"><summary>5단원 · 저항의 연결 (직렬·병렬) <span class="pg">print 11 · 빈칸 27개</span></summary>
+<div class="tools"><button type="button" class="all">모두 보이기</button><button type="button" class="hide">다시 가리기</button><span class="cntu"></span></div>
+<ol class="q">
+<li>저항체 = 전류를 방해하여 전기 에너지를 <button type="button" class="bl"><span>빛, 열</span></button> 등으로 바꾸는 물체 (예: 전구) · 전선의 저항은 <button type="button" class="bl"><span>0 Ω</span></button>으로 가정</li>
+<li>직렬 = 하나의 경로에 저항을 <button type="button" class="bl"><span>일렬</span></button>로 · 병렬 = 경로가 <button type="button" class="bl"><span>둘 이상</span></button>으로 갈라짐</li>
+<li>직렬: <button type="button" class="bl"><span>전류</span></button>는 같고 <button type="button" class="bl"><span>전압</span></button>을 나누어 갖는다 · I = I₁ <button type="button" class="bl"><span>=</span></button> I₂ · V = V₁ <button type="button" class="bl"><span>+</span></button> V₂</li>
+<li>병렬: <button type="button" class="bl"><span>전압</span></button>은 같고 <button type="button" class="bl"><span>전류</span></button>를 나누어 갖는다 · I = I₁ <button type="button" class="bl"><span>+</span></button> I₂ · V = V₁ <button type="button" class="bl"><span>=</span></button> V₂</li>
+<li>직렬연결 = 저항이 <button type="button" class="bl"><span>길어지는</span></button> 것과 같다 → 연결할수록 전체 저항 <button type="button" class="bl"><span>커짐</span></button>, 전체 전류 <button type="button" class="bl"><span>작아짐</span></button></li>
+<li>병렬연결 = 저항이 <button type="button" class="bl"><span>굵어지는</span></button> 것과 같다 → 연결할수록 전체 저항 <button type="button" class="bl"><span>작아짐</span></button>, 전체 전류 <button type="button" class="bl"><span>커짐</span></button></li>
+<li>전구를 직렬로 더 연결하면 전구 1개 밝기 <button type="button" class="bl"><span>어두워짐</span></button> · 병렬로 더 연결하면 <button type="button" class="bl"><span>일정</span></button></li>
+<li>직렬에서 저항 1개가 끊어지면 <button type="button" class="bl"><span>모든 저항에 전류가 안 흐름</span></button> · 병렬은 <button type="button" class="bl"><span>나머지에는 흐름</span></button></li>
+<li>직렬: 저항이 <button type="button" class="bl"><span>큰</span></button> 쪽이 전압을 더 많이 · 병렬: 저항이 <button type="button" class="bl"><span>작은</span></button> 쪽이 전류를 더 많이</li>
+<li>한 줄로 외우기: 직렬은 <button type="button" class="bl"><span>전류</span></button>가 같고, 병렬은 <button type="button" class="bl"><span>전압</span></button>이 같다 (직전 병압)</li>
+<li>멀티탭은 <button type="button" class="bl"><span>병렬</span></button>연결</li>
+</ol></details>
+<details id="u6"><summary>6단원 · 자기장 · 코일이 받는 힘 · 전동기 <span class="pg">print 12 · 빈칸 22개</span></summary>
+<div class="tools"><button type="button" class="all">모두 보이기</button><button type="button" class="hide">다시 가리기</button><span class="cntu"></span></div>
+<ol class="q">
+<li>자기력 = 자석과 자석, 자석과 철 사이의 힘 · <button type="button" class="bl"><span>자기장</span></button> = 자기력이 작용하는 공간</li>
+<li>자기장은 <button type="button" class="bl"><span>극</span></button>에서 가장 세고 멀어질수록 약해짐</li>
+<li>자기장의 방향 = 나침반 바늘 <button type="button" class="bl"><span>N극</span></button>이 가리키는 방향 · 막대자석은 <button type="button" class="bl"><span>N극</span></button>에서 나와 <button type="button" class="bl"><span>S극</span></button>으로</li>
+<li>코일(솔레노이드)에 전류가 흐르면 <button type="button" class="bl"><span>막대자석</span></button>과 비슷한 자기장이 생김</li>
+<li>전류 방향을 바꾸면 자기장도 <button type="button" class="bl"><span>반대</span></button> · 전류가 셀수록 자기장도 <button type="button" class="bl"><span>셈</span></button></li>
+<li>오른손: 네 손가락으로 <button type="button" class="bl"><span>전류</span></button> 방향을 따라 감싸면 엄지 쪽이 코일의 <button type="button" class="bl"><span>N극</span></button></li>
+<li>자석 사이 코일에 전류가 흐르면 두 <button type="button" class="bl"><span>자기장</span></button>이 작용해 코일이 <button type="button" class="bl"><span>힘</span></button>을 받아 움직임</li>
+<li>오른손 펴기: 네 손가락 = <button type="button" class="bl"><span>자기장(N→S)</span></button> · 엄지 = <button type="button" class="bl"><span>전류</span></button> · 손바닥이 미는 쪽 = <button type="button" class="bl"><span>힘</span></button></li>
+<li>전류만 반대 → 힘 <button type="button" class="bl"><span>반대</span></button> · 자기장만 반대 → 힘 <button type="button" class="bl"><span>반대</span></button> · 둘 다 반대 → 힘 <button type="button" class="bl"><span>그대로</span></button></li>
+<li>전류가 <button type="button" class="bl"><span>셀수록</span></button>, 자석의 자기장이 <button type="button" class="bl"><span>셀수록</span></button> 강한 힘</li>
+<li>전동기: 코일 양쪽의 전류가 <button type="button" class="bl"><span>반대</span></button> → 한쪽은 위, 한쪽은 아래로 힘 → <button type="button" class="bl"><span>회전</span></button></li>
+</ol></details>
+</main>
+<script>
+document.querySelectorAll("details").forEach(function(d){
+  var bs=[].slice.call(d.querySelectorAll(".bl")), c=d.querySelector(".cntu");
+  function upd(){ var n=bs.filter(function(b){return b.classList.contains("on")}).length; c.textContent="연 빈칸 "+n+" / "+bs.length; }
+  bs.forEach(function(b){ b.onclick=function(){ b.classList.toggle("on"); upd(); }; });
+  d.querySelector(".all").onclick=function(){ bs.forEach(function(b){b.classList.add("on")}); upd(); };
+  d.querySelector(".hide").onclick=function(){ bs.forEach(function(b){b.classList.remove("on")}); upd(); };
+  upd();
+});
+</script>
+</body>
+</html>
