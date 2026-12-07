@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko" data-lesson="sci-plan-1207">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>과학 기말 공부 계획 · 체크표</title>
+<script src="track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FFFFFF;--ink:#1B2340;--muted:#6B7390;--line:#E3E7EF;--soft:#F4F6FA;--accent:#C2410C;--mark:#FFE45C;--ok:#0F9B83;--okbg:#E2F5F0;--no:#C8424B;--nobg:#FCE8E6;
+  --sea:#DCEBF5;--land:#F2EBDD;--landline:#D3C4A2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#FFA265;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E;--no:#FF8A80;--nobg:#3A1F1E;--sea:#16283A;--land:#353C4A;--landline:#545D72}}
+:root[data-theme="dark"]{--bg:#14181F;--ink:#E8ECF5;--muted:#9AA3BA;--line:#2B3345;--soft:#1C222D;--accent:#FFA265;--mark:#C9A92A;--ok:#4DD3B8;--okbg:#15332E;--no:#FF8A80;--nobg:#3A1F1E;--sea:#16283A;--land:#353C4A;--landline:#545D72}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:2.1;padding:0 16px}
+.wrap{max-width:720px;margin:0 auto;padding:28px 0 90px}
+html.embed body{background:transparent;padding:0} html.embed .wrap{padding:8px 0 24px} html.embed .back{display:none}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+h1,h2{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.35}
+h1{font-size:28px} h2{font-size:22px;margin:36px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+h3{font-family:"Jua",sans-serif;font-weight:400;font-size:19px;margin:18px 0 4px}
+.tl ul{margin:4px 0;padding-left:1.1em;line-height:2.1}
+h2 .pg{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--muted)}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0;line-height:1.6}
+p{margin:10px 0}
+.bl{font:inherit;font-weight:700;border:0;border-bottom:2px solid var(--accent);background:var(--soft);color:var(--ink);border-radius:6px 6px 0 0;padding:0 10px;margin:0 2px;cursor:pointer;min-width:70px;line-height:1.6}
+.bl span{visibility:hidden}
+.bl.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)} .bl.on span{visibility:visible}
+.law{border:1.5px solid var(--ink);padding:10px 14px;margin:14px 0;font-size:15.5px;line-height:1.7}
+.law .src{text-align:right;color:var(--muted)}
+.tip{background:var(--soft);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:16px;line-height:1.7}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding:10px 0;display:flex;gap:8px;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+.bar span{white-space:nowrap}.bar button{font:inherit;font-size:14px;padding:6px 10px!important;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 12px;cursor:pointer}
+.day{font-family:"Jua",sans-serif;font-size:22px;margin:30px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.6}
+.row input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--ok)}
+.row .t{font-weight:700;white-space:nowrap;min-width:118px;font-size:15px;color:var(--muted)}
+.row.done .what{text-decoration:line-through;color:var(--muted)}
+.row.rest .what{color:var(--muted)}
+.how{background:var(--soft);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15.5px;line-height:1.8}
+.prog{position:sticky;top:0;background:var(--bg);padding:8px 0;font-weight:700;border-bottom:2px solid var(--ink);z-index:2}
+.prog .bar2{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:4px}.prog .fill{height:100%;background:var(--ok);width:0}
+@media (max-width:480px){.row{flex-wrap:wrap}.row .t{min-width:0}}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:8px 0 4px}.cmp th,.cmp td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}.cmp th{background:var(--soft);font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../index.html">← 공부방</a>
+  <h1>과학 기말 공부 계획</h1>
+  <p class="sub">12월 7일(월) 22:30 ~ 1:40 · 시험은 내일! 끝낸 칸을 누르면 체크돼요.</p>
+  <div class="how"><b>역사에서 배운 것 두 가지</b><br>① 처음 보는 게 나와서 → 이번엔 <b>범위 전체를 먼저 한 바퀴</b> 돌아요.<br>② 외웠는데 헷갈려서 → 비슷한 것끼리 <b>나란히 놓고 비교</b>해요 (맨 아래 표).<br><b>문제집은 평가문제집 하나만</b> 먼저. 오투·하이탑은 계산이 막힐 때만 같은 유형 몇 개. 다 풀려고 하면 시간이 모자라요.<br>1:40 넘어가면 남은 건 빼고 자기. 잠을 자야 시험장에서 안 헷갈려요.</div>
+  <div class="prog"><span id="cnt"></span><div class="bar2"><div class="fill" id="fill"></div></div></div>
+<div class="day">1부 · 범위 한 바퀴 먼저 (모르는 것 없애기)</div>
+<label class="row"><input type="checkbox" data-k="s0"><span class="t">22:30 ~ 22:50</span><span class="what">한 바퀴 훑기: 교과서 Ⅳ(원소~이온)랑 프린트 8~12를 넘기면서 제목·굵은 글씨·빨간 펜만 소리 내서 읽기. 처음 보는 느낌이 드는 쪽에 포스트잇</span></label>
+<div class="day">2부 · 물질의 구성 (교과서 Ⅳ)</div>
+<label class="row"><input type="checkbox" data-k="s1"><span class="t">22:50 ~ 23:15</span><span class="what">이온식·분자 화학식 표 외우기 (사진 1장짜리 표). 한 줄씩 가리고 말하지 말고 <b>종이에 써서</b> 확인</span></label>
+<label class="row"><input type="checkbox" data-k="s2"><span class="t">23:15 ~ 23:25</span><span class="what">표 백지: 이름만 보고 화학식 쓰기 → 맞춰 보고 틀린 것 빨간 펜</span></label>
+<label class="row"><input type="checkbox" data-k="s3"><span class="t">23:25 ~ 23:45</span><span class="what">평가문제집 Ⅳ 단원 풀기 (원소·원자·분자·이온). 틀린 문제는 아래 헷갈림 표에서 찾기</span></label>
+<label class="row rest"><input type="checkbox" data-k="s4"><span class="t">23:45 ~ 23:55</span><span class="what">쉬기</span></label>
+<div class="day">3부 · 전기 (프린트 8~12)</div>
+<label class="row"><input type="checkbox" data-k="s5"><span class="t">23:55 ~ 00:35</span><span class="what">전류·전압·저항 + 직렬·병렬 (print 10·11). 공식 한 번 쓰고 → 평가문제집 계산 문제만 쭉. 막히면 오투에서 같은 유형 1~2개 더</span></label>
+<label class="row"><input type="checkbox" data-k="s6"><span class="t">00:35 ~ 01:05</span><span class="what">마찰 전기·정전기 유도·검전기·자기장·전동기 (print 8·9·12). 아래 헷갈림 표 보고 → 평가문제집 풀기</span></label>
+<label class="row rest"><input type="checkbox" data-k="s7"><span class="t">01:05 ~ 01:10</span><span class="what">쉬기</span></label>
+<div class="day">4부 · 헷갈린 것만 다시</div>
+<label class="row"><input type="checkbox" data-k="s8"><span class="t">01:10 ~ 01:30</span><span class="what">오늘 틀린 문제만 다시 풀기 (답 가리고). 또 틀리면 별표</span></label>
+<label class="row"><input type="checkbox" data-k="s9"><span class="t">01:30 ~ 01:40</span><span class="what">이온식 표 백지 한 번 더 + 별표 훑고 <b>자기!</b></span></label>
+<label class="row"><input type="checkbox" data-k="s10"><span class="t">내일 아침</span><span class="what">이온식 표 + 헷갈림 표만 10분 보고 가기</span></label>
+<div class="day">헷갈리는 것 나란히 보기</div>
+<table class="cmp"><tr><th></th><th>양이온</th><th>음이온</th></tr>
+<tr><td>만들어지는 법</td><td>전자를 <b>잃음</b> → (+)전하</td><td>전자를 <b>얻음</b> → (−)전하</td></tr>
+<tr><td>이름</td><td>원소 이름 + 이온 (나트륨 이온)</td><td>원소 이름 + <b>화</b> 이온 (황화 이온)<br>산소 → 산화 이온, 염소 → 염화 이온</td></tr>
+<tr><td>전류를 흘리면</td><td><b>(−)극</b>으로 감<br>구리 이온 Cu²⁺ 파란색</td><td><b>(+)극</b>으로 감<br>과망가니즈산 이온 MnO₄⁻ 보라색</td></tr>
+<tr><td>숫자 1</td><td colspan="2">잃거나 얻은 전자가 1개면 1은 안 씀 (Na⁺, Cl⁻)</td></tr></table>
+<table class="cmp"><tr><th>5H₂O</th><th>7CO₂</th></tr>
+<tr><td>앞 큰 숫자 5 = <b>분자 수</b><br>아래 작은 숫자 2 = 분자 하나 속 <b>원자 수</b></td><td>탄소 원자 7개, 산소 원자 14개</td></tr></table>
+<table class="cmp"><tr><th>원자</th><th>분자</th></tr>
+<tr><td>원소를 이루는 입자</td><td>원자가 결합한 입자 · <b>물질의 성질</b>을 나타냄<br>쪼개서 원자가 되면 그 성질이 없어짐<br>헬륨처럼 원자 하나가 성질을 나타내는 것도 있음</td></tr></table>
+<table class="cmp"><tr><th>1족 (알칼리 금속, H 빼고)</th><th>18족 (비활성 기체)</th></tr>
+<tr><td>실온에서 고체 · 은백색 · 무름<br>물과 <b>격렬히 반응</b></td><td>실온에서 기체 · 무색 무취<br>다른 원소와 <b>거의 반응 안 함</b></td></tr>
+<tr><td colspan="2">주기 = 전자 껍질 수 · 족 = 가장 바깥 껍질 전자 수 · 같은 족은 성질이 비슷함</td></tr></table>
+<table class="cmp"><tr><th>직렬</th><th>병렬</th></tr>
+<tr><td>한 줄로 연결<br>전류가 <b>어디서나 같음</b><br>전압은 나눠 가짐<br>전체 저항 = 더한 값 (커짐)</td><td>갈래로 연결<br>전압이 <b>어디서나 같음</b><br>전류는 나눠 흐름<br>전체 저항은 작아짐 (멀티탭)</td></tr>
+<tr><td colspan="2">V = I × R · 전압이 같으면 저항이 클수록 전류가 작음</td></tr></table>
+<table class="cmp"><tr><th>정전기 유도</th><th>검전기</th></tr>
+<tr><td>대전체 <b>가까운 쪽</b> = 대전체와 <b>다른</b> 전하<br><b>먼 쪽</b> = <b>같은</b> 전하</td><td>대전체를 금속판에 가까이 → 금속박이 벌어짐<br>(금속박 두 장이 같은 전하라 밀어냄)</td></tr></table>
+  <p style="margin-top:20px"><button id="reset" type="button" style="font:inherit;font-size:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 12px">체크 모두 지우기</button></p>
+</main>
+<script>
+(function(){
+  var KEY="sci-plan-1207a", st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
+  var bs=[].slice.call(document.querySelectorAll(".row input"));
+  function upd(){
+    var n=0; bs.forEach(function(b){ b.closest(".row").classList.toggle("done",b.checked); if(b.checked)n++; });
+    document.getElementById("cnt").textContent="끝낸 칸 "+n+" / "+bs.length;
+    document.getElementById("fill").style.width=(n*100/bs.length)+"%";
+  }
+  bs.forEach(function(b){ b.checked=!!st[b.dataset.k]; b.onchange=function(){ st[b.dataset.k]=b.checked; try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){} upd(); }; });
+  document.getElementById("reset").onclick=function(){ if(!confirm("체크를 모두 지울까요?"))return; st={}; bs.forEach(function(b){b.checked=false;}); try{localStorage.removeItem(KEY);}catch(e){} upd(); };
+  upd();
+})();
+</script>
+</body>
+</html>
