@@ -1,6 +1,8 @@
 // 복습방에 올라가는 단원 목록 — 새 단원을 만들면 맨 위에 한 줄 추가
 // date = 그 단원을 배운(사진을 받은) 날, subj = review.html 의 과목 키, plan = 「오늘 할 일」 칸 수
 window.LESSONS = [
+  {id:"kor-chn-plan-1208", date:"2026-12-08", subj:"sci", title:"★ 오늘 밤 국어·중국어 시간표 (12/8 19:30 ~ 새벽 3:30)", unit:"공부 계획", pages:"한 시간씩 번갈아", book:"국어·중국어", file:"lessons/kor-chn-plan-1208.html", plan:1, quiz:0},
+  {id:"kor-chn-plan-1208h", date:"2026-12-08", subj:"hist", title:"★ 오늘 밤 국어·중국어 시간표 (12/8 19:30 ~ 새벽 3:30)", unit:"공부 계획", pages:"한 시간씩 번갈아", book:"국어·중국어", file:"lessons/kor-chn-plan-1208.html", plan:1, quiz:0},
   {id:"sci-plan-1207", date:"2026-12-07", subj:"sci", title:"★ 오늘 밤 과학 시간표 (12/8 새벽 ~ 2:40 + 아침 6~8시)", unit:"공부 계획", pages:"교과서 Ⅳ + 프린트 8~13", book:"교과서·프린트", file:"lessons/sci-plan-1207.html", plan:1, quiz:0},
   {id:"sci-blanks-1207", date:"2026-12-07", subj:"sci", title:"★ 과학 빈칸 (7단원)", unit:"빈칸", pages:"교과서 Ⅳ + 프린트 8~13", book:"교과서·프린트", file:"lessons/sci-blanks-1207.html", plan:1, quiz:0},
   {id:"hist-wrong-notes", date:"2026-12-07", subj:"hist", title:"📝 틀린 개념 모아보기 (개념 문제 19~40)", unit:"틀린 개념", pages:"엄마에게 캡처해서 보내기", book:"해냄에듀", file:"lessons/hist-wrong-notes.html", plan:1, quiz:0},
